@@ -1,0 +1,3 @@
+Synthetic benchmark; Node v22.16.0; not mobile/browser performance
+{"quantity":4,"candidates":20,"timesMs":[33.08,20.4,12],"status":"feasible","searchComplete":true,"nodes":10626,"leaves":8855,"pruned":0}
+{"quantity":6,"candidates":20,"timesMs":[273.27,247.54,243.01],"status":"feasible","searchComplete":true,"nodes":230230,"leaves":177100,"pruned":0}

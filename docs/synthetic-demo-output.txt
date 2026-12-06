@@ -1,0 +1,98 @@
+
+> asl-wa-zad-core@0.1.0 demo
+> node demo.js
+
+SYNTHETIC DEMO — no real offers or measured economic impact
+{
+  "status": "feasible",
+  "searchComplete": true,
+  "leastCostPlan": {
+    "subtotalFils": 14000,
+    "knownDeliveryFils": 0,
+    "totalFils": 14000,
+    "lowerBoundFils": 14000,
+    "invalid": false,
+    "uncertainties": [],
+    "sellerCosts": [
+      {
+        "sellerId": "seller-a",
+        "subtotalFils": 14000,
+        "deliveryFils": 0
+      }
+    ],
+    "lines": [
+      {
+        "productId": "ordinary",
+        "producerId": null,
+        "sellerId": "seller-a",
+        "quantity": 4,
+        "priceFils": 3500,
+        "evidenceIds": [
+          "synthetic-evidence-ordinary"
+        ],
+        "purchaseUrl": "https://example.com/ordinary",
+        "eligibleLocal": false,
+        "reasons": []
+      }
+    ],
+    "eligibleLocalUnits": 0,
+    "requiredUnits": 4,
+    "eligibleCoveragePercent": 0,
+    "potentialLocalSpendingFils": 0,
+    "eligibleProducerCount": 0,
+    "key": "[[\"ordinary\",4]]"
+  },
+  "localSupportPlan": {
+    "subtotalFils": 17000,
+    "knownDeliveryFils": 0,
+    "totalFils": 17000,
+    "lowerBoundFils": 17000,
+    "invalid": false,
+    "uncertainties": [],
+    "sellerCosts": [
+      {
+        "sellerId": "seller-a",
+        "subtotalFils": 17000,
+        "deliveryFils": 0
+      }
+    ],
+    "lines": [
+      {
+        "productId": "local",
+        "producerId": "synthetic-local-producer",
+        "sellerId": "seller-a",
+        "quantity": 4,
+        "priceFils": 4250,
+        "evidenceIds": [
+          "synthetic-evidence-local"
+        ],
+        "purchaseUrl": "https://example.com/local",
+        "eligibleLocal": true,
+        "reasons": []
+      }
+    ],
+    "eligibleLocalUnits": 4,
+    "requiredUnits": 4,
+    "eligibleCoveragePercent": 100,
+    "potentialLocalSpendingFils": 17000,
+    "eligibleProducerCount": 1,
+    "key": "[[\"local\",4]]"
+  },
+  "metrics": {
+    "requiredUnits": 4,
+    "eligibleLocalUnits": 4,
+    "eligibleCoveragePercent": 100,
+    "coverageImprovementPp": 100,
+    "additionalCostFils": 3000,
+    "potentialLocalSpendingFils": 17000
+  },
+  "diagnostics": {
+    "nodes": 35,
+    "leaves": 15,
+    "pruned": 0,
+    "rejected": {
+      "budget": 0,
+      "minimumOrder": 0
+    }
+  }
+}
