@@ -89,10 +89,7 @@
             "pattern": "\\S"
           },
           "priceFils": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "maximum": 100000000
           },
@@ -100,10 +97,7 @@
             "const": "AED"
           },
           "packSizeGrams": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 1,
             "maximum": 100000000
           },
@@ -118,10 +112,7 @@
             ]
           },
           "stockQuantity": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "maximum": 100000000
           },
@@ -133,13 +124,7 @@
           },
           "originClaim": {
             "type": "object",
-            "required": [
-              "type",
-              "scope",
-              "strength",
-              "text",
-              "sourceUrl"
-            ],
+            "required": ["type", "scope", "strength", "text", "sourceUrl"],
             "properties": {
               "type": {
                 "enum": [
@@ -152,12 +137,7 @@
                 ]
               },
               "scope": {
-                "enum": [
-                  "batch",
-                  "product",
-                  "producer",
-                  "seller"
-                ]
+                "enum": ["batch", "product", "producer", "seller"]
               },
               "strength": {
                 "enum": [
@@ -187,18 +167,12 @@
             "pattern": "^https?://"
           },
           "deliveryFeeFils": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "maximum": 100000000
           },
           "minimumOrderFils": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "maximum": 100000000
           },
