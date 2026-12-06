@@ -1,0 +1,228 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FE-001 historical staging snapshot v0.1",
+  "type": "object",
+  "required": [
+    "snapshotId",
+    "snapshotVersion",
+    "preparedDate",
+    "dataType",
+    "status",
+    "notes",
+    "products"
+  ],
+  "properties": {
+    "snapshotId": {
+      "const": "FE-001"
+    },
+    "snapshotVersion": {
+      "const": "0.1.0"
+    },
+    "preparedDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "dataType": {
+      "const": "historical_real_listing_candidates"
+    },
+    "status": {
+      "const": "staging_only_not_optimizer_input"
+    },
+    "notes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "productId",
+          "sellerName",
+          "locality",
+          "name",
+          "category",
+          "priceFils",
+          "currency",
+          "packSizeGrams",
+          "availabilityObservation",
+          "stockQuantity",
+          "producerEligibility",
+          "attributedProducerId",
+          "originClaim",
+          "purchaseUrl",
+          "deliveryFeeFils",
+          "minimumOrderFils",
+          "snapshotDate",
+          "recheckDate",
+          "limitations"
+        ],
+        "properties": {
+          "productId": {
+            "type": "string",
+            "pattern": "^P-[0-9]{3,}$"
+          },
+          "sellerName": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "locality": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "priceFils": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "currency": {
+            "const": "AED"
+          },
+          "packSizeGrams": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "availabilityObservation": {
+            "enum": [
+              "purchase_control_observed",
+              "sold_out",
+              "needs_recheck",
+              "unknown",
+              "preorder",
+              "confirmed_available"
+            ]
+          },
+          "stockQuantity": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "producerEligibility": {
+            "const": "pending"
+          },
+          "attributedProducerId": {
+            "type": "null"
+          },
+          "originClaim": {
+            "type": "object",
+            "required": [
+              "type",
+              "scope",
+              "strength",
+              "text",
+              "sourceUrl"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "grown",
+                  "harvested",
+                  "processed",
+                  "packed",
+                  "sold_only",
+                  "unknown"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "batch",
+                  "product",
+                  "producer",
+                  "seller"
+                ]
+              },
+              "strength": {
+                "enum": [
+                  "independent",
+                  "producer_declared",
+                  "seller_declared",
+                  "insufficient",
+                  "conflicting"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "sourceUrl": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://"
+              }
+            },
+            "additionalProperties": false
+          },
+          "purchaseUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "deliveryFeeFils": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "minimumOrderFils": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "snapshotDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "recheckDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "limitations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
