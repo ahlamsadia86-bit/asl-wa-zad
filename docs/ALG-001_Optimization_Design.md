@@ -68,22 +68,60 @@ The initial limits are 30 candidates, six total units and 300,000 search nodes b
 
 See [`optimizer.js`](../src/optimizer.js) and the original [synthetic benchmark results](benchmark-results.txt).
 
-## 6. Technical acceptance tests and observed results
+## Technical acceptance tests and observed results
 
 | Test suite                             | Passed locally |
 | -------------------------------------- | -------------: |
 | Optimizer                              |          26/26 |
 | Catalogue validation                   |            9/9 |
 | Evidence normalization and integration |            9/9 |
-| Total                                  |          44/44 |
+| **Total**                              |      **44/44** |
 
-The participant's Windows VS Code terminal reported 44 passes, zero failures and zero skipped tests, with a total suite duration of 622.273 ms. This is not browser latency or an individual optimization runtime. One optimizer test compares the search against independent exhaustive enumeration on 100 deterministic small synthetic cases; these are not 100 additional named tests.
+All 44 automated tests passed successfully in the local Windows development environment, with zero failures, cancellations or skipped tests.
 
-- [Optimizer tests](../tests/optimizer.test.js): budget boundaries, stock limits, strict provenance requirements, conditional evidence, seller-specific fees and free-delivery thresholds, minimum order, local premium and coverage ranking, deterministic results, search cap and reference enumeration.
-- [Catalogue tests](../tests/catalogue.test.js): valid snapshot, required fields, negative monetary values, duplicate IDs, origin classification, invalid URLs and chronology, preservation of unknown stock, rejection of unsupported eligibility promotion.
-- [Normalization tests](../tests/normalization.test.js): exact record partition, input immutability, invalid snapshot rejection, historical prices and unknown quantities, preservation of evidence scope and public source references, no fabricated delivery rules, conditional historical dates search, exclusion of sold-out and quarantined records.
+The recorded test suite duration was 622.273 ms. This represents the execution time of the complete test suite, not browser latency or individual optimization runtime.
 
-The [original test log](test-results.txt) documents the initial 26-test run, not the current 44-test run. The latest local test result is reported here from the participant's supplied terminal evidence. Continuous integration, browser tests, live purchasing and participant validation are not yet established.
+One optimizer test compares the search results against an independent exhaustive enumeration implementation across 100 deterministic small synthetic cases. These cases are included within the 26 optimizer tests, rather than counted as additional individual tests.
+
+### Test coverage
+
+- [Optimizer tests](../tests/optimizer.test.js): Budget boundaries, stock limits, provenance requirements, conditional evidence, seller-specific delivery fees, free-delivery thresholds, minimum orders, local-support premiums, coverage ranking, deterministic results, search limits and reference enumeration.
+
+- [Catalogue validation tests](../tests/catalogue.test.js): Snapshot structure, required fields, monetary values, duplicate identifiers, origin classifications, URL validity, observation chronology, preservation of unknown stock and prevention of unsupported eligibility promotion.
+
+- [Evidence normalization tests](../tests/normalization.test.js): Record classification, input immutability, invalid snapshot rejection, historical prices, unknown quantities, evidence scope, source references, delivery uncertainty, conditional recommendations and exclusion of sold-out or quarantined records.
+
+### Testing evidence and limitations
+
+The [original test log](test-results.txt) documents the initial 26-test execution. Subsequent local testing confirmed 44 successful tests following catalogue validation and evidence normalization integration.
+
+The results demonstrate technical correctness within the tested scenarios. Continuous integration, browser testing, live purchasing verification and real participant validation remain planned development activities.
+
+### Reproduce locally
+
+From the repository root, with Node.js and npm installed, execute:
+
+```bash
+npm ci
+node src/data/validateSnapshot.js
+node src/data/normalizeCatalogue.js
+npm test
+npm run demo
+node benchmark.js
+```
+
+Expected automated test summary as of 7 December 2026:
+
+```text
+Tests: 44
+Passed: 44
+Failed: 0
+Skipped: 0
+```
+
+Execution times may vary depending on the hardware and runtime environment.
+
+The demonstration and benchmark use synthetic fixtures. Historical catalogue validation and normalization use documented product records without treating unconfirmed purchasing conditions as verified facts.
 
 ### Reproduce locally
 
