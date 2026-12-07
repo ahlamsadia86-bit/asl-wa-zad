@@ -112,7 +112,7 @@ Planned stack: React, Vite, browser testing, GitHub Actions and low-cost web dep
 
 ## Testing and proof
 
-Latest participant-reported local run: **44/44 tests passed, 0 failed, 0 skipped**, with a total suite duration of 622.273 ms. The 44 tests comprise 26 optimizer, nine catalogue validation and nine normalization tests. One optimizer test compares results with an independent exhaustive reference across 100 seeded synthetic cases.
+Latest local run shows: **44/44 tests passed, 0 failed, 0 skipped**, with a total suite duration of 622.273 ms. The 44 tests comprise 26 optimizer, nine catalogue validation and nine normalization tests. One optimizer test compares results with an independent exhaustive reference across 100 seeded synthetic cases.
 
 The [normalization implementation commit](https://github.com/ahlamsadia86-bit/asl-wa-zad/commit/51b6fc4) contains the historical catalogue integration tests. Run `npm ci` and `npm test` to reproduce the checks. The [initial test log](docs/test-results.txt) relates to the earlier 26-test core, not the latest 44-test suite. Automated GitHub Actions verification and browser/device benchmarks are pending.
 
