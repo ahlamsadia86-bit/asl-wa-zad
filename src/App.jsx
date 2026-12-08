@@ -1,18 +1,22 @@
+import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
+import Home from "./pages/Home.jsx";
+import "./styles/global.css";
+
 export default function App() {
   return (
-    <main>
-      <h1>Asl wa Zad | أصل وزاد</h1>
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
 
-      <h2>Know the origin. Support the community.</h2>
+      <Header />
 
-      <p>
-        Helping customers support independent Al Dhafra food producers through
-        informed purchasing decisions.
-      </p>
+      <main id="main-content">
+        <Home />
+      </main>
 
-      <p>Tatweer Hackathon 2026 — Community Track</p>
-
-      <p>Application foundation — in development.</p>
-    </main>
+      <Footer />
+    </>
   );
 }
