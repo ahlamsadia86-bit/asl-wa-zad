@@ -13,3 +13,4 @@ Thumbs.db
 playwright-report/
 test-results/
 private/
+src/data/catalogue.browser.json

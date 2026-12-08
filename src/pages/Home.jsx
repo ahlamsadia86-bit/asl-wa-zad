@@ -1,3 +1,4 @@
+import CatalogueExplorer from "../components/CatalogueExplorer.jsx";
 const features = [
   {
     number: "01",
@@ -95,15 +96,10 @@ export default function Home() {
       <section id="catalogue" className="section">
         <div className="container">
           <span className="eyebrow">DISCOVER</span>
+
           <h2 className="section-title">Explore products</h2>
 
-          <div className="placeholder">
-            <h3>Evidence-aware product catalogue</h3>
-            <p>
-              Product listings, provenance details and seller purchasing
-              channels are being integrated.
-            </p>
-          </div>
+          <CatalogueExplorer />
         </div>
       </section>
 
