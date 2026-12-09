@@ -43,8 +43,9 @@ const browserCatalogue = {
   dataType: "historical_conditional_only",
   summary: normalized.summary,
   products,
+  optimizerInputs: normalized.candidates,
+  deliveryRules: [],
 };
-
 writeFileSync(
   new URL("./catalogue.browser.json", import.meta.url),
   JSON.stringify(browserCatalogue, null, 2) + "\n",

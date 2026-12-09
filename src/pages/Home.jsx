@@ -1,4 +1,5 @@
 import CatalogueExplorer from "../components/CatalogueExplorer.jsx";
+import BasketOptimizer from "../components/BasketOptimizer.jsx";
 const features = [
   {
     number: "01",
@@ -107,6 +108,7 @@ export default function Home() {
         <div className="container">
           <span className="eyebrow">OUR CORE INNOVATION</span>
           <h2 className="section-title">Local Basket Optimizer</h2>
+          <BasketOptimizer />
 
           <div className="placeholder">
             <h3>Compare purchasing plans</h3>

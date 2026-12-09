@@ -766,3 +766,206 @@ summary:focus-visible {
     min-height: 44px;
   }
 }
+
+/* Local Basket Optimizer */
+
+.basket-optimizer {
+  color: var(--muted);
+}
+
+.optimizer-form,
+.optimizer-plan,
+.optimizer-metrics,
+.optimizer-diagnostics {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.optimizer-form fieldset {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  margin: 0 0 28px;
+  padding: 0 0 28px;
+  min-width: 0;
+}
+
+.optimizer-form legend {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 18px;
+}
+
+.optimizer-form label,
+.optimizer-mode label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--green);
+}
+
+.optimizer-form input:not([type="checkbox"]),
+.optimizer-form select,
+.optimizer-mode select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.optimizer-mode {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.optimizer-mode select {
+  max-width: 480px;
+}
+
+.requirement-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 20px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.requirement-row:last-child {
+  border-bottom: 0;
+}
+
+.requirement-name {
+  text-transform: capitalize;
+  color: var(--green);
+}
+
+.optimizer-form .optimizer-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.optimizer-checkbox input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+}
+
+.fulfilment-grid,
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.optimizer-warning {
+  background: #fff5df;
+  color: #70501c;
+  border: 1px solid #d9bf87;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 18px 0;
+  font-size: 15px;
+}
+
+.optimizer-warning p:last-child {
+  margin-bottom: 0;
+}
+
+.optimizer-results h2,
+.optimizer-plan h3,
+.optimizer-metrics h3 {
+  color: var(--green);
+}
+
+.plan-price {
+  font-size: 34px;
+  font-weight: 750;
+  color: var(--green);
+  margin-bottom: 5px;
+}
+
+.plan-caption {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.plan-lines {
+  list-style: none;
+  padding: 0;
+}
+
+.plan-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.plan-lines strong {
+  white-space: nowrap;
+}
+
+.optimizer-diagnostics summary {
+  color: var(--green);
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.optimizer-diagnostics summary:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  .optimizer-form,
+  .optimizer-plan,
+  .optimizer-metrics,
+  .optimizer-diagnostics {
+    padding: 20px;
+  }
+
+  .requirement-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .requirement-name {
+    grid-column: 1 / -1;
+  }
+
+  .fulfilment-grid,
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .optimizer-form > button {
+    width: 100%;
+  }
+}
+.plan-source-link {
+  display: block;
+  margin-top: 8px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
