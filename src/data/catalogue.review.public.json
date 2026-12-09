@@ -1,0 +1,870 @@
+{
+  "snapshotId": "FE-002B-public-review",
+  "preparedDate": "2026-12-08",
+  "dataType": "preliminary_display_only",
+  "summary": {
+    "total": 26,
+    "conditionalCandidates": 14,
+    "excluded": 6,
+    "quarantined": 3,
+    "comparisonOnly": 3,
+    "cartTested": 3,
+    "confirmedOptimizerInputs": 0,
+    "confirmedEligibleProducers": 0,
+    "knownDeliveryRules": 0
+  },
+  "products": [
+    {
+      "productId": "FE002-N02",
+      "name": "Belgian Cookie",
+      "sellerName": "Al Mughairah Bakery",
+      "category": "cookie",
+      "locality": "Al Mirfa (business location)",
+      "priceFils": 700,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Seller declares home-based bakery producing cookies, cakes and desserts in Al Mirfa; individual SKU manufacture and ingredients unverified",
+        "sourceUrl": "https://www.almughairahbakery.com/"
+      },
+      "limitations": [
+        "One of each cookie accepted; combined checkout total AED 16 before address entry on 7 Dec. Free shipping advertised; delivery location-dependent; pickup in Al Mirfa available, fee unknown. Prior Talabat merchandise prices AED 8 and AED 11 were not refreshed. Individual weight, origin and independent ownership unconfirmed."
+      ],
+      "purchaseUrl": "https://www.almughairahbakery.com/product/belgian-cookie/",
+      "availabilityLabel": "Cart-tested (7 Dec 2026)",
+      "cartTested": true,
+      "sourceLinks": [
+        "https://www.almughairahbakery.com/product/belgian-cookie/",
+        "https://www.almughairahbakery.com/",
+        "https://www.talabat.com/uae/restaurant/1118836/almughairah-bakery-mirfa?aid=11152"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "FE002-N04",
+      "name": "Kunafa Pistachio Cookie",
+      "sellerName": "Al Mughairah Bakery",
+      "category": "cookie",
+      "locality": "Al Mirfa (business location)",
+      "priceFils": 900,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Seller declares home-based bakery producing cookies, cakes and desserts in Al Mirfa; individual SKU manufacture and ingredients unverified",
+        "sourceUrl": "https://www.almughairahbakery.com/"
+      },
+      "limitations": [
+        "One of each cookie accepted; combined checkout total AED 16 before address entry on 7 Dec. Free shipping advertised; delivery location-dependent; pickup in Al Mirfa available, fee unknown. Prior Talabat merchandise prices AED 8 and AED 11 were not refreshed. Individual weight, origin and independent ownership unconfirmed."
+      ],
+      "purchaseUrl": "https://www.almughairahbakery.com/product/kunafa-pistachio-cookie/",
+      "availabilityLabel": "Cart-tested (7 Dec 2026)",
+      "cartTested": true,
+      "sourceLinks": [
+        "https://www.almughairahbakery.com/product/kunafa-pistachio-cookie/",
+        "https://www.almughairahbakery.com/",
+        "https://www.talabat.com/uae/restaurant/1118836/almughairah-bakery-mirfa?aid=11152"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-015",
+      "name": "Sidr honey",
+      "sellerName": "Al Dhafra Honey",
+      "category": "sidr_honey",
+      "locality": "Al Sila (seller claim)",
+      "priceFils": 13200,
+      "packSizeGrams": 500,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "seller_declared",
+        "scope": "product_listing",
+        "text": "7 Dec product page declares Al Sila (Western Region), Abu Dhabi; older Hatta text retained in FE-002 original",
+        "sourceUrl": "https://aldhafrahoney.ae/shop/sidr-honey-500grams-bottle/"
+      },
+      "limitations": [
+        "One unit accepted into cart on 7 Dec; estimated total AED 132 with free shipping shown. Destination-specific charges, quantity, minimum order and independent eligibility remain unresolved. Earlier listing price and origin conflict retained. Supporting lab report does not establish batch origin."
+      ],
+      "purchaseUrl": "https://aldhafrahoney.ae/shop/sidr-honey-500grams-bottle/",
+      "availabilityLabel": "Cart-tested (7 Dec 2026)",
+      "cartTested": true,
+      "sourceLinks": [
+        "https://aldhafrahoney.ae/",
+        "https://aldhafrahoney.ae/shop/",
+        "https://aldhafrahoney.ae/shop/sidr-honey-500grams-bottle/",
+        "https://aldhafrahoney.ae/terms-and-conditions-al-dhafra-honey-uae/",
+        "https://aldhafrahoney.ae/our-story.html"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "FE002-N01",
+      "name": "Mezaira Box (variant selection)",
+      "sellerName": "Kharayf",
+      "category": "dates",
+      "locality": "Liwa (seller claim)",
+      "priceFils": 4950,
+      "packSizeGrams": 500,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Seller-wide Liwa claim",
+        "sourceUrl": "https://kharayf.com/"
+      },
+      "limitations": [
+        "Price shown for listing; confirm exact variety price, not a fixed selected SKU. Gift packaging differs from commodity dates."
+      ],
+      "purchaseUrl": "https://kharayf.com/products/mezeira-boxes",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://kharayf.com/products/mezeira-boxes",
+        "https://kharayf.com/collections/dates-sukkari",
+        "https://kharayf.com/pages/shipping-delivery",
+        "https://kharayf.com/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "FE002-N03",
+      "name": "Nutella Cookie",
+      "sellerName": "Al Mughairah Bakery",
+      "category": "cookie",
+      "locality": "Al Mirfa (business location)",
+      "priceFils": 700,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "insufficient",
+        "scope": "seller_level",
+        "text": "Seller address Al Mirfa; manufacturing location for SKU not confirmed",
+        "sourceUrl": "https://www.almughairahbakery.com/"
+      },
+      "limitations": [
+        "Indexed listing explicitly in stock, but quantity, size, production site, ownership and delivery terms unknown."
+      ],
+      "purchaseUrl": "https://www.almughairahbakery.com/product/nutella-cookie/",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://www.almughairahbakery.com/product/nutella-cookie/",
+        "https://www.almughairahbakery.com/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "FE002-N05",
+      "name": "Balgen Cookie",
+      "sellerName": "Al Mughairah Bakery",
+      "category": "cookie",
+      "locality": "Al Mirfa (business location)",
+      "priceFils": 1500,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "insufficient",
+        "scope": "seller_level",
+        "text": "Seller address Al Mirfa; manufacturing location for SKU not confirmed",
+        "sourceUrl": "https://www.almughairahbakery.com/"
+      },
+      "limitations": [
+        "Indexed listing explicitly in stock, but quantity, size, production site, ownership and delivery terms unknown."
+      ],
+      "purchaseUrl": "https://www.almughairahbakery.com/product/balgen-cookie/",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://www.almughairahbakery.com/product/balgen-cookie/",
+        "https://www.almughairahbakery.com/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "FE002-N10",
+      "name": "Liwa Medjool dates (variant listing)",
+      "sellerName": "A Dose of Happiness",
+      "category": "dates",
+      "locality": "Liwa (listing claim)",
+      "priceFils": null,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "seller_declared",
+        "scope": "product_listing",
+        "text": "Retailer names Liwa Medjool; farm not attributed",
+        "sourceUrl": "https://jarehsaeaduh.ae/en/products/liwa-medjool-dates/"
+      },
+      "limitations": [
+        "Displayed price range 70–210, sizes 1 kg and 3 kg; mapping/currency/availability must be confirmed; no single price entered."
+      ],
+      "purchaseUrl": "https://jarehsaeaduh.ae/en/products/liwa-medjool-dates/",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://jarehsaeaduh.ae/en/products/liwa-medjool-dates/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-001",
+      "name": "Khalas plain wrapped dates",
+      "sellerName": "Kharayf",
+      "category": "dates",
+      "locality": "Liwa (seller claim)",
+      "priceFils": 4900,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Seller-wide Liwa cultivation statement",
+        "sourceUrl": "https://kharayf.com/"
+      },
+      "limitations": [
+        "Indexed catalogue, not checkout. Pack size, eligibility, stock and applicable delivery rule unresolved."
+      ],
+      "purchaseUrl": "https://kharayf.com/collections/dates-plain",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://kharayf.com/collections/dates-plain",
+        "https://kharayf.com/pages/shipping-delivery",
+        "https://kharayf.com/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-002",
+      "name": "Khudary plain wrapped dates",
+      "sellerName": "Kharayf",
+      "category": "dates",
+      "locality": "Liwa (seller claim)",
+      "priceFils": 6700,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Seller-wide Liwa cultivation statement",
+        "sourceUrl": "https://kharayf.com/"
+      },
+      "limitations": [
+        "Indexed catalogue, not checkout. Pack size, eligibility, stock and applicable delivery rule unresolved."
+      ],
+      "purchaseUrl": "https://kharayf.com/collections/dates-plain",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://kharayf.com/collections/dates-plain",
+        "https://kharayf.com/pages/shipping-delivery",
+        "https://kharayf.com/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-003",
+      "name": "Sajee plain wrapped dates",
+      "sellerName": "Kharayf",
+      "category": "dates",
+      "locality": "Liwa (seller claim)",
+      "priceFils": 6700,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Seller-wide Liwa cultivation statement",
+        "sourceUrl": "https://kharayf.com/"
+      },
+      "limitations": [
+        "Indexed catalogue, not checkout. Pack size, eligibility, stock and applicable delivery rule unresolved."
+      ],
+      "purchaseUrl": "https://kharayf.com/collections/dates-plain",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://kharayf.com/collections/dates-plain",
+        "https://kharayf.com/pages/shipping-delivery",
+        "https://kharayf.com/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-004",
+      "name": "Majdool plain wrapped dates",
+      "sellerName": "Kharayf",
+      "category": "dates",
+      "locality": "Liwa (seller claim)",
+      "priceFils": 8900,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Seller-wide Liwa cultivation statement",
+        "sourceUrl": "https://kharayf.com/"
+      },
+      "limitations": [
+        "Indexed catalogue, not checkout. Pack size, eligibility, stock and applicable delivery rule unresolved."
+      ],
+      "purchaseUrl": "https://kharayf.com/collections/dates-plain",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://kharayf.com/collections/dates-plain",
+        "https://kharayf.com/pages/shipping-delivery",
+        "https://kharayf.com/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-005",
+      "name": "Sukkari plain wrapped dates",
+      "sellerName": "Kharayf",
+      "category": "dates",
+      "locality": "Liwa (seller claim)",
+      "priceFils": 6700,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Seller-wide Liwa cultivation statement",
+        "sourceUrl": "https://kharayf.com/"
+      },
+      "limitations": [
+        "Indexed catalogue, not checkout. Pack size, eligibility, stock and applicable delivery rule unresolved."
+      ],
+      "purchaseUrl": "https://kharayf.com/collections/dates-plain",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://kharayf.com/collections/dates-plain",
+        "https://kharayf.com/pages/shipping-delivery",
+        "https://kharayf.com/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-012",
+      "name": "Date Halwa",
+      "sellerName": "Liwa Dates Factory",
+      "category": "date_halwa",
+      "locality": "UAE manufacture declared",
+      "priceFils": 2520,
+      "packSizeGrams": 180,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "seller_declared",
+        "scope": "product_listing",
+        "text": "UAE manufacture declared; specific Al Dhafra farm not identified",
+        "sourceUrl": "https://liwadates.com/product/date-halwa/"
+      },
+      "limitations": [
+        "Published AED 27 delivery policy recorded separately; exact quantity and minimum order unknown; no independent producer attribution. Older official policy showed AED 0; conflicting shipping terms are not confirmed."
+      ],
+      "purchaseUrl": "https://liwadates.com/product/date-halwa/",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://liwadates.com/product/date-halwa/",
+        "https://liwadates.com/shipping-and-delivery/",
+        "https://liwadates.com/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-013",
+      "name": "Date Seeds Coffee",
+      "sellerName": "Liwa Dates Factory",
+      "category": "date_seed_coffee",
+      "locality": "UAE manufacture declared",
+      "priceFils": 2400,
+      "packSizeGrams": 250,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "conditional",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "seller_declared",
+        "scope": "product_listing",
+        "text": "UAE manufacture declared; specific Al Dhafra farm not identified",
+        "sourceUrl": "https://liwadates.com/product/date-seeds-coffee/"
+      },
+      "limitations": [
+        "Published AED 27 delivery policy recorded separately; exact quantity and minimum order unknown; no independent producer attribution. Older official policy showed AED 0; conflicting shipping terms are not confirmed."
+      ],
+      "purchaseUrl": "https://liwadates.com/product/date-seeds-coffee/",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://liwadates.com/product/date-seeds-coffee/",
+        "https://liwadates.com/shipping-and-delivery/",
+        "https://liwadates.com/"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "FE002-N07",
+      "name": "Bayara Galaxy Sukarry Dates",
+      "sellerName": "Carrefour UAE",
+      "category": "dates",
+      "locality": "Comparison retailer",
+      "priceFils": 3149,
+      "packSizeGrams": 500,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "not assessed for local credit",
+      "reviewStatus": "comparison_only",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "seller_declared",
+        "scope": "product_listing",
+        "text": "Retailer lists Saudi Arabia",
+        "sourceUrl": "https://www.carrefouruae.com/mafuae/en/fruits-vegetables/fruits/dates/bayara-galaxy-sukary-500g-price-off/p/1566495"
+      },
+      "limitations": [
+        "Retailer origin declaration; destination-specific stock, delivery and service fees unresolved; packaging/quality differences."
+      ],
+      "purchaseUrl": "https://www.carrefouruae.com/mafuae/en/fruits-vegetables/fruits/dates/bayara-galaxy-sukary-500g-price-off/p/1566495",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://www.carrefouruae.com/mafuae/en/fruits-vegetables/fruits/dates/bayara-galaxy-sukary-500g-price-off/p/1566495",
+        "https://www.carrefouruae.com/mafuae/en/c/F11660111",
+        "https://www.carrefouruae.com/mafuae/en/helpcenter/topics/216-terms-and-conditions?articleId=4222"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "FE002-N08",
+      "name": "Al Shifa Sidr Honey",
+      "sellerName": "Carrefour UAE",
+      "category": "sidr_honey",
+      "locality": "Comparison retailer",
+      "priceFils": 13900,
+      "packSizeGrams": 500,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "not assessed for local credit",
+      "reviewStatus": "comparison_only",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "conflicting",
+        "scope": "listing_and_historical_claims",
+        "text": "Retailer origin Saudi Arabia, description mentions Yemen",
+        "sourceUrl": "https://www.carrefouruae.com/mafuae/en/groceries/food-cupboard/breakfast/jam-honey/al-shifa-sidr-honey-500g/p/1212104?area=on"
+      },
+      "limitations": [
+        "Both stated origins outside Al Dhafra; country conflict unresolved; one page out of stock; not actionable."
+      ],
+      "purchaseUrl": "https://www.carrefouruae.com/mafuae/en/groceries/food-cupboard/breakfast/jam-honey/al-shifa-sidr-honey-500g/p/1212104?area=on",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://www.carrefouruae.com/mafuae/en/groceries/food-cupboard/breakfast/jam-honey/al-shifa-sidr-honey-500g/p/1212104?area=on",
+        "https://www.carrefouruae.com/mafuae/en/flavoured-honey/al-shifa-sidr-honey-500g/p/1212104",
+        "https://www.carrefouruae.com/mafuae/en/helpcenter/topics/216-terms-and-conditions?articleId=4222"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "FE002-N09",
+      "name": "Mountain Sidr Honey from Rijal Almaa",
+      "sellerName": "Hanaa Honey",
+      "category": "sidr_honey",
+      "locality": "Saudi Arabia (seller claim)",
+      "priceFils": 25374,
+      "packSizeGrams": 500,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "not assessed for local credit",
+      "reviewStatus": "comparison_only",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "seller_declared",
+        "scope": "product_listing",
+        "text": "Seller declares Rijal Almaa, Asir, Saudi Arabia",
+        "sourceUrl": "https://hana.com.sa/en-ae/products/asal-sidr-baladi-500g"
+      },
+      "limitations": [
+        "Product page AED 253.74; brand index AED 254.26 and 998 remaining; price and stock not reconciled; UAE delivery charges and minimum unknown."
+      ],
+      "purchaseUrl": "https://hana.com.sa/en-ae/products/asal-sidr-baladi-500g",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://hana.com.sa/en-ae/products/asal-sidr-baladi-500g",
+        "https://hana.com.sa/en-ae/brands/hanaa-honey"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "FE002-N06",
+      "name": "Samar honey",
+      "sellerName": "Al Dhafra Honey",
+      "category": "samar_honey",
+      "locality": "Al Sila (seller claim)",
+      "priceFils": 33000,
+      "packSizeGrams": 1000,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "quarantined",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "insufficient",
+        "scope": "seller_level",
+        "text": "Seller declares regional honey; SKU-specific origin unconfirmed",
+        "sourceUrl": "https://aldhafrahoney.ae/"
+      },
+      "limitations": ["New listing; no confirmed purchase control or stock."],
+      "purchaseUrl": "https://aldhafrahoney.ae/",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://aldhafrahoney.ae/",
+        "https://aldhafrahoney.ae/terms-and-conditions-al-dhafra-honey-uae/",
+        "https://aldhafrahoney.ae/our-story.html"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-014",
+      "name": "Sidr honey",
+      "sellerName": "Al Dhafra Honey",
+      "category": "sidr_honey",
+      "locality": "Al Sila (seller claim)",
+      "priceFils": 7920,
+      "packSizeGrams": 300,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "quarantined",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "conflicting",
+        "scope": "listing_and_historical_claims",
+        "text": "Seller declares Al Sila; older 300g/500g text mentions Hatta; 1kg older text identifies Al Dhafra",
+        "sourceUrl": "https://aldhafrahoney.ae/shop/sidr-honey-300grams-bottle/"
+      },
+      "limitations": [
+        "Recent indexed homepage vs older shop pricing; no live quantity/checkout or independent eligibility confirmation."
+      ],
+      "purchaseUrl": "https://aldhafrahoney.ae/shop/sidr-honey-300grams-bottle/",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://aldhafrahoney.ae/",
+        "https://aldhafrahoney.ae/shop/",
+        "https://aldhafrahoney.ae/shop/sidr-honey-300grams-bottle/",
+        "https://aldhafrahoney.ae/terms-and-conditions-al-dhafra-honey-uae/",
+        "https://aldhafrahoney.ae/our-story.html"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-016",
+      "name": "Sidr honey",
+      "sellerName": "Al Dhafra Honey",
+      "category": "sidr_honey",
+      "locality": "Al Sila (seller claim)",
+      "priceFils": 26400,
+      "packSizeGrams": 1000,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "quarantined",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "conflicting",
+        "scope": "listing_and_historical_claims",
+        "text": "Seller declares Al Sila; older 300g/500g text mentions Hatta; 1kg older text identifies Al Dhafra",
+        "sourceUrl": "https://aldhafrahoney.ae/shop/sidr-honey-1kg-bottle/"
+      },
+      "limitations": [
+        "Recent indexed homepage vs older shop pricing; no live quantity/checkout or independent eligibility confirmation."
+      ],
+      "purchaseUrl": "https://aldhafrahoney.ae/shop/sidr-honey-1kg-bottle/",
+      "availabilityLabel": "Listing observation only; stock unconfirmed",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://aldhafrahoney.ae/",
+        "https://aldhafrahoney.ae/shop/",
+        "https://aldhafrahoney.ae/shop/sidr-honey-1kg-bottle/",
+        "https://aldhafrahoney.ae/terms-and-conditions-al-dhafra-honey-uae/",
+        "https://aldhafrahoney.ae/our-story.html"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-006",
+      "name": "Freeze-dried Turkey Brown figs",
+      "sellerName": "Ghanayem Farm",
+      "category": "freeze_dried_figs",
+      "locality": "Liwa (farm declaration)",
+      "priceFils": 2500,
+      "packSizeGrams": 25,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "excluded",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Family-driven Liwa farm declaration; batch unverified",
+        "sourceUrl": "https://ghanayem.ae/pages/about-us"
+      },
+      "limitations": [
+        "Latest retrieved catalogue crawled about one month earlier; no live restock check."
+      ],
+      "purchaseUrl": "https://ghanayem.ae/collections/products",
+      "availabilityLabel": "Historically sold out",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://ghanayem.ae/collections/products",
+        "https://ghanayem.ae/pages/about-us"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-007",
+      "name": "Freeze-dried Jasm Green figs",
+      "sellerName": "Ghanayem Farm",
+      "category": "freeze_dried_figs",
+      "locality": "Liwa (farm declaration)",
+      "priceFils": 2500,
+      "packSizeGrams": 25,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "excluded",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Family-driven Liwa farm declaration; batch unverified",
+        "sourceUrl": "https://ghanayem.ae/pages/about-us"
+      },
+      "limitations": [
+        "Latest retrieved catalogue crawled about one month earlier; no live restock check."
+      ],
+      "purchaseUrl": "https://ghanayem.ae/collections/products",
+      "availabilityLabel": "Historically sold out",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://ghanayem.ae/collections/products",
+        "https://ghanayem.ae/pages/about-us"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-008",
+      "name": "Freeze-dried Barhi dates",
+      "sellerName": "Ghanayem Farm",
+      "category": "freeze_dried_dates",
+      "locality": "Liwa (farm declaration)",
+      "priceFils": 2500,
+      "packSizeGrams": 25,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "excluded",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Family-driven Liwa farm declaration; batch unverified",
+        "sourceUrl": "https://ghanayem.ae/pages/about-us"
+      },
+      "limitations": [
+        "Latest retrieved catalogue crawled about one month earlier; no live restock check."
+      ],
+      "purchaseUrl": "https://ghanayem.ae/collections/products",
+      "availabilityLabel": "Historically sold out",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://ghanayem.ae/collections/products",
+        "https://ghanayem.ae/pages/about-us"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-009",
+      "name": "Jasim Green organic fresh figs",
+      "sellerName": "Ghanayem Farm",
+      "category": "fresh_figs",
+      "locality": "Liwa (farm declaration)",
+      "priceFils": 10000,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "excluded",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Family-driven Liwa farm declaration; batch unverified",
+        "sourceUrl": "https://ghanayem.ae/pages/about-us"
+      },
+      "limitations": [
+        "Latest retrieved catalogue crawled about one month earlier; no live restock check."
+      ],
+      "purchaseUrl": "https://ghanayem.ae/collections/products",
+      "availabilityLabel": "Historically sold out",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://ghanayem.ae/collections/products",
+        "https://ghanayem.ae/pages/about-us"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-010",
+      "name": "Turkey Brown organic fresh figs",
+      "sellerName": "Ghanayem Farm",
+      "category": "fresh_figs",
+      "locality": "Liwa (farm declaration)",
+      "priceFils": 10000,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "excluded",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Family-driven Liwa farm declaration; batch unverified",
+        "sourceUrl": "https://ghanayem.ae/pages/about-us"
+      },
+      "limitations": [
+        "Latest retrieved catalogue crawled about one month earlier; no live restock check."
+      ],
+      "purchaseUrl": "https://ghanayem.ae/collections/products",
+      "availabilityLabel": "Historically sold out",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://ghanayem.ae/collections/products",
+        "https://ghanayem.ae/pages/about-us"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    },
+    {
+      "productId": "P-011",
+      "name": "Diana organic fresh figs",
+      "sellerName": "Ghanayem Farm",
+      "category": "fresh_figs",
+      "locality": "Liwa (farm declaration)",
+      "priceFils": 10000,
+      "packSizeGrams": null,
+      "stockQuantity": null,
+      "deliveryFeeFils": null,
+      "producerEligibility": "pending",
+      "reviewStatus": "excluded",
+      "recheckDate": "2026-12-07",
+      "originClaim": {
+        "strength": "self_declared",
+        "scope": "seller_or_producer_level",
+        "text": "Family-driven Liwa farm declaration; batch unverified",
+        "sourceUrl": "https://ghanayem.ae/pages/about-us"
+      },
+      "limitations": [
+        "Latest retrieved catalogue crawled about one month earlier; no live restock check."
+      ],
+      "purchaseUrl": "https://ghanayem.ae/collections/products",
+      "availabilityLabel": "Historically sold out",
+      "cartTested": false,
+      "sourceLinks": [
+        "https://ghanayem.ae/collections/products",
+        "https://ghanayem.ae/pages/about-us"
+      ],
+      "approvedOptimizerInput": false,
+      "confirmedLocalCredit": false
+    }
+  ]
+}

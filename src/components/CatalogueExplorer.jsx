@@ -1,10 +1,11 @@
 import { useState } from "react";
-import catalogue from "../data/catalogue.browser.json";
+import catalogue from "../data/catalogue.review.public.json";
 
 const statusLabels = {
   conditional: "Conditional candidate",
   excluded: "Historically unavailable",
   quarantined: "Evidence under review",
+  comparison_only: "Comparison product",
 };
 
 function formatPrice(fils) {
@@ -57,15 +58,26 @@ export default function CatalogueExplorer() {
       label: "Under review",
       value: catalogue.summary.quarantined,
     },
+    {
+      label: "Comparison products",
+      value: catalogue.summary.comparisonOnly,
+    },
   ];
 
   return (
     <div className="catalogue-explorer">
       <div className="catalogue-notice">
-        <strong>Historical research catalogue</strong>
+        <strong>Discover regional purchasing opportunities</strong>
+
         <p>
-          Prices and availability are recorded observations, not live
-          quotations. No offers currently have confirmed purchasing eligibility.
+          Explore documented food products, regional businesses and purchasing
+          channels. Prices are recorded observations, not live quotations.
+        </p>
+
+        <p>
+          Three products have been manually cart-tested. Stock, final delivery
+          costs and independent producer eligibility remain subject to
+          confirmation.
         </p>
         <small>
           Source: {catalogue.snapshotId} · Prepared {catalogue.preparedDate}
@@ -118,6 +130,7 @@ export default function CatalogueExplorer() {
             <option value="conditional">Conditional</option>
             <option value="excluded">Excluded</option>
             <option value="quarantined">Under review</option>
+            <option value="comparison_only">Comparison products</option>
           </select>
         </label>
       </div>
@@ -143,7 +156,10 @@ export default function CatalogueExplorer() {
 
             <p className="product-price">{formatPrice(product.priceFils)}</p>
 
-            <small>Observed: {product.recheckDate}</small>
+            <small>Research reviewed: {product.recheckDate}</small>
+            {product.cartTested && (
+              <p className="cart-tested-label">Previously cart-tested</p>
+            )}
 
             <dl className="product-facts">
               <dt>Pack size</dt>

@@ -969,3 +969,26 @@ summary:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* Expanded authentic catalogue */
+
+.product-status.comparison_only {
+  background: #e6edf5;
+  color: #294b70;
+}
+
+.cart-tested-label {
+  color: #234d3c;
+  background: #e7efe8;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+@media (min-width: 1001px) {
+  .catalogue-stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
