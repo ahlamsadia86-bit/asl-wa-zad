@@ -1,5 +1,6 @@
 import CatalogueExplorer from "../components/CatalogueExplorer.jsx";
 import BasketOptimizer from "../components/BasketOptimizer.jsx";
+import HeroIllustration from "../components/HeroIllustration.jsx";
 const features = [
   {
     number: "01",
@@ -24,56 +25,34 @@ const features = [
 export default function Home() {
   return (
     <>
-      <section id="home" className="hero">
-        <div className="container hero-inner">
-          <div className="hero-content">
+      <section id="home" className="discovery-hero">
+        <div className="container discovery-hero-grid">
+          <div className="discovery-hero-copy">
             <span className="eyebrow">ROOTED IN AL DHAFRA · UAE</span>
 
             <h1>
-              Know the origin.
+              Bring a little of
               <br />
-              <span>Support the community.</span>
+              <span>Al Dhafra home.</span>
             </h1>
 
             <p>
-              Discover local food producers, understand product origins and make
-              informed purchasing decisions within your budget.
+              Discover regional food businesses, explore their products and
+              continue supporting them long after your visit.
             </p>
 
             <div className="hero-actions">
-              <a href="#optimizer" className="button primary">
-                Optimize my basket
+              <a href="#catalogue" className="button primary">
+                Discover local products
               </a>
 
-              <a href="#catalogue" className="button secondary">
-                Explore products
+              <a href="#optimizer" className="button secondary">
+                Shop within my budget
               </a>
             </div>
-
-            <small className="development-note">
-              Hackathon prototype — purchasing recommendations are under
-              development.
-            </small>
           </div>
 
-          <div className="hero-panel">
-            <span className="eyebrow">OUR PURPOSE</span>
-
-            <p className="arabic-display" lang="ar" dir="rtl">
-              أصل وزاد
-            </p>
-
-            <h2>From visitors to opportunity.</h2>
-
-            <p>
-              Turning seasonal interest in Liwa into year-round opportunities
-              for local food producers across Al Dhafra.
-            </p>
-
-            <div className="panel-divider" />
-
-            <p className="panel-note">Origin · Affordability · Community</p>
-          </div>
+          <HeroIllustration />
         </div>
       </section>
 
