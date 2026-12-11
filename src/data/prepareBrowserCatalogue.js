@@ -1,56 +1,46 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { normalizeCatalogue } from "./normalizeCatalogue.js";
 
-const snapshot = JSON.parse(
+import { normalizeReviewedCatalogue } from "./normalizeReviewedCatalogue.js";
+
+const catalogue = JSON.parse(
   readFileSync(
-    new URL("./catalogue.snapshot.json", import.meta.url),
+    new URL("./catalogue.review.public.json", import.meta.url),
     "utf8",
   ).replace(/^\uFEFF/, ""),
 );
 
-const normalized = normalizeCatalogue(snapshot);
-
-const statuses = new Map();
-
-normalized.candidates.forEach((product) => {
-  statuses.set(product.productId, "conditional");
-});
-
-normalized.excluded.forEach((product) => {
-  statuses.set(product.productId, "excluded");
-});
-
-normalized.quarantined.forEach((product) => {
-  statuses.set(product.productId, "quarantined");
-});
-
-const products = snapshot.products.map((product) => {
-  const status = statuses.get(product.productId);
-
-  if (!status) {
-    throw new Error(`Missing classification: ${product.productId}`);
-  }
-
-  return {
-    ...product,
-    reviewStatus: status,
-  };
-});
+const normalized = normalizeReviewedCatalogue(catalogue);
 
 const browserCatalogue = {
-  snapshotId: snapshot.snapshotId,
-  preparedDate: snapshot.preparedDate,
-  dataType: "historical_conditional_only",
+  snapshotId: catalogue.snapshotId,
+  preparedDate: catalogue.preparedDate,
+
+  dataType: "expanded_historical_conditional_only",
+
   summary: normalized.summary,
-  products,
+
+  products: catalogue.products,
+
   optimizerInputs: normalized.candidates,
-  deliveryRules: [],
+
+  deliveryRules: normalized.deliveryRules,
+
+  evidence: normalized.evidence,
+
+  withheld: normalized.withheld,
 };
+
 writeFileSync(
   new URL("./catalogue.browser.json", import.meta.url),
   JSON.stringify(browserCatalogue, null, 2) + "\n",
   "utf8",
 );
 
-console.log("Browser catalogue generated successfully.");
+console.log("Expanded browser catalogue generated successfully.");
+
 console.table(normalized.summary);
+
+console.log(
+  "Conditional exploration only. Final purchasing " +
+    "conditions and eligible local impact remain unconfirmed.",
+);

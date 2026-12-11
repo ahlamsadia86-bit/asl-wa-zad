@@ -1527,3 +1527,68 @@ summary:focus-visible {
     font-size: 14px;
   }
 }
+
+/* Authentic budget shopping assistant */
+
+.budget-assistant {
+  margin-bottom: 32px;
+}
+
+.budget-assistant-form {
+  display: grid;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #d9d4c7;
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 30px);
+  margin: 24px 0;
+  max-width: 720px;
+}
+
+.budget-assistant-form label {
+  color: #234d3c;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.budget-assistant-form input,
+.budget-assistant-form select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #858a80;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #292d2a;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.budget-note {
+  color: #46534b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.budget-results {
+  margin-top: 28px;
+}
+
+.budget-results .discovery-card p {
+  margin-bottom: 4px;
+}
+
+.advanced-optimizer {
+  background: #fff;
+  border: 1px solid #d9d4c7;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 32px;
+}
+
+.advanced-optimizer summary {
+  font-weight: 650;
+  color: #234d3c;
+  cursor: pointer;
+  padding: 10px 0;
+}

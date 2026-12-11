@@ -1,6 +1,7 @@
 import CatalogueExplorer from "../components/CatalogueExplorer.jsx";
 import BasketOptimizer from "../components/BasketOptimizer.jsx";
 import HeroIllustration from "../components/HeroIllustration.jsx";
+import BudgetAssistant from "../components/BudgetAssistant.jsx";
 const features = [
   {
     number: "01",
@@ -85,18 +86,25 @@ export default function Home() {
 
       <section id="optimizer" className="section">
         <div className="container">
-          <span className="eyebrow">OUR CORE INNOVATION</span>
-          <h2 className="section-title">Local Basket Optimizer</h2>
-          <BasketOptimizer />
+          <span className="eyebrow">SMART SHOPPING</span>
+          <h2 className="section-title">Shopping Assistant</h2>
 
-          <div className="placeholder">
-            <h3>Compare purchasing plans</h3>
+          <BudgetAssistant />
+
+          <details className="advanced-optimizer">
+            <summary>
+              Local Basket Optimizer — Build a basket that supports local
+            </summary>
+
             <p>
-              Our working optimization engine will compare the least-cost basket
-              against the basket that maximizes eligible local purchasing.
+              Build a shopping basket using documented regional products and
+              your spending limit. Explore possible purchasing combinations,
+              understand unresolved conditions, or try an illustrative
+              comparison showing how your budget could support local producers.
             </p>
-            <p>Browser integration is in development.</p>
-          </div>
+
+            <BasketOptimizer />
+          </details>
         </div>
       </section>
 

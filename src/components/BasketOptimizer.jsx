@@ -23,7 +23,9 @@ function toFils(value) {
 }
 
 function readable(value) {
-  return value.replaceAll("_", " ");
+  return value
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 function OptimizerForm({ mode }) {
@@ -280,9 +282,11 @@ export default function BasketOptimizer() {
           value={mode}
           onChange={(event) => setMode(event.target.value)}
         >
-          <option value="authentic">Authentic historical catalogue</option>
+          <option value="authentic">Plan with real product listings</option>
 
-          <option value="simulation">Synthetic algorithm demonstration</option>
+          <option value="simulation">
+            Try an illustrative local-support scenario
+          </option>
         </select>
       </div>
 
@@ -292,9 +296,10 @@ export default function BasketOptimizer() {
             <strong>Authentic historical evidence</strong>
 
             <p>
-              Uses the original FE-001 conditional candidates. Sold-out and
-              quarantined records are excluded before optimization. Final
-              purchasing conditions remain unconfirmed.
+              Uses the expanded authentic research catalogue to calculate
+              possible purchasing combinations. Unavailable, unresolved and
+              comparison-only records are withheld. Stock, final charges and
+              eligible local-producer attribution require confirmation.
             </p>
           </>
         ) : (
