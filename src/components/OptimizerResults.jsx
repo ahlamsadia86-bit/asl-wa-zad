@@ -14,6 +14,40 @@ function readable(value) {
   return value.replaceAll("_", " ").replaceAll(":", " — ");
 }
 
+function explainCondition(value, names = {}) {
+  const [id, ...parts] = String(value).split(":");
+
+  const reason = parts.join(":");
+
+  const subject = names[id] ?? productDetails[id]?.name ?? id;
+
+  const messages = {
+    delivery_rule_unconfirmed:
+      "Confirm delivery or pickup arrangements and charges",
+
+    delivery_fee_unknown: "Confirm the delivery charge",
+
+    minimum_order_unknown: "Check whether a minimum order is required",
+
+    evidence_needs_recheck: "Check the latest product information",
+
+    stock_unconfirmed: "Confirm current availability",
+
+    pack_size_unknown: "Confirm the product weight",
+
+    origin_unconfirmed: "Confirm where the product comes from",
+
+    producer_eligibility_unconfirmed:
+      "Independent producer status is not confirmed",
+  };
+
+  if (!reason) {
+    return readable(value);
+  }
+
+  return `${subject} — ${messages[reason] ?? readable(reason)}`;
+}
+
 function PlanCard({
   title,
   plan,
@@ -183,13 +217,12 @@ function PlanCard({
           </div>
 
           <details className="optimizer-diagnostics">
-            <summary>View detailed purchasing conditions</summary>
-
+            <summary>What should I check before ordering?</summary>
             <p>Minimum recorded cost: {money(plan.lowerBoundFils)}</p>
 
             <ul>
               {plan.uncertainties.map((item) => (
-                <li key={item}>{readable(item)}</li>
+                <li key={item}>{explainCondition(item, names)}</li>
               ))}
             </ul>
 
@@ -327,33 +360,71 @@ export default function OptimizerResults({
       ))}
 
       <details className="optimizer-diagnostics">
-        <summary> How this recommendation was calculated</summary>
+        <summary>How did we find your basket?</summary>
 
-        <p>Catalogue: {result.catalogueVersion}</p>
+        <div className="calculation-steps">
+          <div className="calculation-step">
+            <Icon name="search" size={24} />
+            <div>
+              <strong>1. Find suitable products</strong>
+              <p>We look for products that match your shopping requirements.</p>
+            </div>
+          </div>
 
-        <p>Search completed: {result.searchComplete ? "Yes" : "No"}</p>
+          <div className="calculation-step">
+            <Icon name="wallet" size={24} />
+            <div>
+              <strong>2. Compare costs</strong>
+              <p>
+                We compare combinations using recorded prices and any known
+                additional charges.
+              </p>
+            </div>
+          </div>
 
-        <p>Search nodes: {result.diagnostics.nodes}</p>
+          <div className="calculation-step">
+            <Icon name="heart" size={24} />
+            <div>
+              <strong>3. Consider local support</strong>
+              <p>
+                Where independent producer status is confirmed, we look for ways
+                to support local producers within your spending limits.
+              </p>
+            </div>
+          </div>
+        </div>
 
-        <p>Complete baskets examined: {result.diagnostics.leaves}</p>
+        <p>Missing information is never treated as confirmed.</p>
 
-        <p>Branches pruned: {result.diagnostics.pruned}</p>
+        <details className="technical-details">
+          <summary>Technical details for researchers</summary>
 
-        <h4>Excluded candidates</h4>
+          <p>Catalogue: {result.catalogueVersion}</p>
 
-        {result.excluded.length === 0 ? (
-          <p>No additional candidates excluded during this search.</p>
-        ) : (
-          <ul>
-            {result.excluded.map((item) => (
-              <li key={item.productId}>
-                {names[item.productId] ?? item.productId}
-                {": "}
-                {item.reasons.map(readable).join(", ")}
-              </li>
-            ))}
-          </ul>
-        )}
+          <p>Search completed: {result.searchComplete ? "Yes" : "No"}</p>
+
+          <p>Search nodes: {result.diagnostics.nodes}</p>
+
+          <p>Complete baskets examined: {result.diagnostics.leaves}</p>
+
+          <p>Branches pruned: {result.diagnostics.pruned}</p>
+
+          <h4>Excluded candidates</h4>
+
+          {result.excluded.length === 0 ? (
+            <p>No additional candidates excluded during this search.</p>
+          ) : (
+            <ul>
+              {result.excluded.map((item) => (
+                <li key={item.productId}>
+                  {names[item.productId] ?? item.productId}
+                  {": "}
+                  {item.reasons.map(readable).join(", ")}
+                </li>
+              ))}
+            </ul>
+          )}
+        </details>
       </details>
     </section>
   );

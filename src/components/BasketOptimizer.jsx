@@ -130,8 +130,7 @@ function OptimizerForm({ mode }) {
           <legend>01 — What do you need?</legend>
 
           <p className="plan-caption">
-            Select quantities up to six total units. Zero means the category is
-            not required.
+            Choose up to 6 items. Leave unwanted items at 0.
           </p>
 
           <div className="requirement-list">
@@ -151,7 +150,7 @@ function OptimizerForm({ mode }) {
                     step="1"
                     required
                     defaultValue={
-                      category === defaultCategory ? (simulation ? 4 : 1) : 0
+                      simulation && category === defaultCategory ? 4 : 0
                     }
                   />
                 </label>
@@ -195,7 +194,7 @@ function OptimizerForm({ mode }) {
         </fieldset>
 
         <fieldset>
-          <legend>03 — Support local preference</legend>
+          <legend>03 — Support local businesses</legend>
 
           <label>
             Maximum additional amount (AED)
@@ -211,14 +210,20 @@ function OptimizerForm({ mode }) {
           </label>
 
           <p className="plan-caption">
-            The extra amount you are willing to pay above the cheapest feasible
-            plan, without exceeding your total budget.
+            Enter 0 if you prefer the cheapest option. Your total budget will
+            not be exceeded in a confirmed shopping plan.
           </p>
 
           <label className="optimizer-checkbox">
             <input type="checkbox" name="eligibleOnly" />
-            Require eligible independent producers only
+            Only include confirmed independent local producers
           </label>
+          {!simulation && (
+            <small>
+              Independent producer status has not yet been confirmed for our
+              current product listings.
+            </small>
+          )}
         </fieldset>
 
         <fieldset>
