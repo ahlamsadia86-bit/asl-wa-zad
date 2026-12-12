@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Icon from "./ui/Icon.jsx";
 
 import catalogue from "../data/catalogue.review.public.json";
 
@@ -44,7 +45,10 @@ export default function BudgetAssistant() {
 
   return (
     <div className="budget-assistant">
-      <h2>Shop within your budget</h2>
+      <h2 className="budget-heading">
+        <Icon name="wallet" size={26} />
+        Shop within your budget
+      </h2>
 
       <p>Discover regional products that suit your spending limits.</p>
 
@@ -66,27 +70,39 @@ export default function BudgetAssistant() {
           ))}
         </select>
 
-        <label htmlFor="shopping-budget">Product budget (AED)</label>
+        <label htmlFor="shopping-budget">
+          How much would you like to spend? (AED)
+        </label>
 
-        <input
-          id="shopping-budget"
-          type="number"
-          min="0.01"
-          step="0.01"
-          required
-          value={budget}
-          onChange={(event) => {
-            setBudget(event.target.value);
-            resetResults();
-          }}
-        />
+        <div className="budget-input-wrapper">
+          <input
+            id="shopping-budget"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required
+            value={budget}
+            onChange={(event) => {
+              setBudget(event.target.value);
+              resetResults();
+            }}
+          />
 
-        <p className="budget-note">
-          This budget covers recorded product prices. Delivery and other charges
-          may be additional.
+          <span className="budget-currency" aria-hidden="true">
+            AED
+          </span>
+        </div>
+
+        <p className="budget-note budget-information">
+          <Icon name="info" size={19} />
+
+          <span>
+            Prices are based on recorded listings. Delivery and other charges
+            may be additional.
+          </span>
         </p>
-
-        <button type="submit" className="button primary">
+        <button type="submit" className="button primary button-with-icon">
+          <Icon name="search" size={20} />
           Find suitable products
         </button>
 
@@ -128,11 +144,11 @@ export default function BudgetAssistant() {
                   {formatPrice(product.priceFils)}
                 </p>
 
-                <p>
-                  Remaining product budget:{" "}
-                  {formatPrice(product.remainingBudgetFils)}
-                </p>
+                <div className="budget-remaining">
+                  <span>Remaining before additional charges</span>
 
+                  <strong>{formatPrice(product.remainingBudgetFils)}</strong>
+                </div>
                 {product.cartTested && (
                   <p className="cart-tested-label">Previously cart-tested</p>
                 )}
@@ -149,9 +165,10 @@ export default function BudgetAssistant() {
                   href={product.purchaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="button primary discovery-link"
+                  className="button primary discovery-link button-with-icon"
                 >
                   View seller listing
+                  <Icon name="external" size={17} />
                 </a>
               </article>
             ))}
