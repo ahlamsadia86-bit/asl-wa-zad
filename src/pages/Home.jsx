@@ -1,7 +1,7 @@
 import CatalogueExplorer from "../components/CatalogueExplorer.jsx";
 import BasketOptimizer from "../components/BasketOptimizer.jsx";
 import HeroIllustration from "../components/HeroIllustration.jsx";
-import BudgetAssistant from "../components/BudgetAssistant.jsx";
+import Icon from "../components/ui/Icon.jsx";
 const features = [
   {
     number: "01",
@@ -43,12 +43,17 @@ export default function Home() {
             </p>
 
             <div className="hero-actions">
-              <a href="#catalogue" className="button primary">
+              <a href="#catalogue" className="button primary button-with-icon">
+                <Icon name="store" size={21} />
                 Discover local products
               </a>
 
-              <a href="#optimizer" className="button secondary">
-                Shop within my budget
+              <a
+                href="#optimizer"
+                className="button secondary button-with-icon"
+              >
+                <Icon name="wallet" size={21} />
+                Build my shopping basket
               </a>
             </div>
           </div>
@@ -87,24 +92,18 @@ export default function Home() {
       <section id="optimizer" className="section">
         <div className="container">
           <span className="eyebrow">SMART SHOPPING</span>
-          <h2 className="section-title">Shopping Assistant</h2>
 
-          <BudgetAssistant />
+          <h2 className="section-title budget-heading">
+            <Icon name="basket" size={28} />
+            Build my shopping basket
+          </h2>
 
-          <details className="advanced-optimizer">
-            <summary>
-              Local Basket Optimizer — Build a basket that supports local
-            </summary>
+          <p>
+            Tell us what you would like to buy and your total budget. We will
+            help you find a suitable combination of regional products.
+          </p>
 
-            <p>
-              Build a shopping basket using documented regional products and
-              your spending limit. Explore possible purchasing combinations,
-              understand unresolved conditions, or try an illustrative
-              comparison showing how your budget could support local producers.
-            </p>
-
-            <BasketOptimizer />
-          </details>
+          <BasketOptimizer />
         </div>
       </section>
 

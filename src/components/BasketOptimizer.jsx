@@ -3,6 +3,7 @@ import { optimizeBasket } from "../optimizer.js";
 import catalogue from "../data/catalogue.browser.json";
 import { exampleProducts, rule } from "../../tests/fixtures.js";
 import OptimizerResults from "./OptimizerResults.jsx";
+import Icon from "./ui/Icon.jsx";
 
 function toFils(value) {
   const text = String(value).trim();
@@ -55,6 +56,7 @@ function OptimizerForm({ mode }) {
 
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+  const [submittedBudgetFils, setSubmittedBudgetFils] = useState(null);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -107,6 +109,7 @@ function OptimizerForm({ mode }) {
           : catalogue.snapshotId,
       });
 
+      setSubmittedBudgetFils(request.budgetFils);
       setResult(response);
     } catch (err) {
       setError(err.message);
@@ -154,7 +157,7 @@ function OptimizerForm({ mode }) {
                 </label>
 
                 <label>
-                  Minimum pack size (g)
+                  Minimum pack weight (g)
                   <input
                     type="number"
                     name={`pack-${index}`}
@@ -254,12 +257,18 @@ function OptimizerForm({ mode }) {
           </p>
         )}
 
-        <button type="submit" className="button primary">
-          Compare purchasing plans
+        <button type="submit" className="button primary button-with-icon">
+          <Icon name="basket" size={21} />
+          Find my basket
         </button>
       </form>
 
-      <OptimizerResults result={result} names={names} simulation={simulation} />
+      <OptimizerResults
+        result={result}
+        names={names}
+        simulation={simulation}
+        budgetFils={submittedBudgetFils}
+      />
     </>
   );
 }
@@ -275,31 +284,28 @@ export default function BasketOptimizer() {
       </p>
 
       <div className="optimizer-mode">
-        <label htmlFor="optimizer-mode">Choose catalogue mode</label>
+        <label htmlFor="optimizer-mode">How would you like to shop?</label>
 
         <select
           id="optimizer-mode"
           value={mode}
           onChange={(event) => setMode(event.target.value)}
         >
-          <option value="authentic">Plan with real product listings</option>
+          <option value="authentic">Shop with real products</option>
 
-          <option value="simulation">
-            Try an illustrative local-support scenario
-          </option>
+          <option value="simulation">Try a local-support simulation</option>
         </select>
       </div>
 
       <div className="optimizer-warning">
         {mode === "authentic" ? (
           <>
-            <strong>Authentic historical evidence</strong>
+            <strong>Shopping with real products</strong>
 
             <p>
-              Uses the expanded authentic research catalogue to calculate
-              possible purchasing combinations. Unavailable, unresolved and
-              comparison-only records are withheld. Stock, final charges and
-              eligible local-producer attribution require confirmation.
+              Find possible combinations using recorded product prices. Current
+              stock, final charges and independent producer eligibility still
+              require confirmation.
             </p>
           </>
         ) : (

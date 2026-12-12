@@ -1,5 +1,9 @@
 import { useState, useRef } from "react";
 import catalogue from "../data/catalogue.review.public.json";
+import {
+  getShoppingCategory as getCategory,
+  findBudgetProducts,
+} from "../data/budgetAssistant.js";
 
 const categories = [
   "All",
@@ -16,20 +20,6 @@ const statusLabels = {
   quarantined: "Evidence under review",
   comparison_only: "Comparison listing",
 };
-
-function getCategory(product) {
-  const category = String(product.category ?? "").toLowerCase();
-
-  if (/date/.test(category)) return "Dates";
-  if (/honey/.test(category)) return "Honey";
-  if (/coffee/.test(category)) return "Coffee";
-
-  if (/cookie|cake|bakery|sweet|dessert|pastry|chocolate/.test(category)) {
-    return "Bakery & sweets";
-  }
-
-  return "Other";
-}
 
 function formatPrice(fils) {
   if (fils === null || fils === undefined) {
@@ -174,10 +164,24 @@ export default function CatalogueExplorer() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [status, setStatus] = useState("conditional");
+  const [budget, setBudget] = useState("");
 
   const products = catalogue.products;
+  const hasBudget = budget.trim() !== "";
 
-  const filteredProducts = products
+  let budgetError = "";
+  let matchingProducts = products;
+
+  if (hasBudget) {
+    try {
+      matchingProducts = findBudgetProducts(products, category, budget);
+    } catch (error) {
+      budgetError = error.message;
+      matchingProducts = [];
+    }
+  }
+
+  const filteredProducts = matchingProducts
     .filter((product) => {
       const searchableText = [
         product.name,
@@ -208,6 +212,7 @@ export default function CatalogueExplorer() {
     setSearch("");
     setCategory("All");
     setStatus("conditional");
+    setBudget("");
   }
 
   return (
@@ -243,7 +248,49 @@ export default function CatalogueExplorer() {
           </button>
         ))}
       </div>
+      <div className="discovery-search discovery-budget-filter">
+        <label htmlFor="catalogue-budget">
+          Maximum product price (AED) — optional
+        </label>
 
+        <input
+          id="catalogue-budget"
+          type="text"
+          inputMode="decimal"
+          placeholder="e.g. 50"
+          value={budget}
+          aria-invalid={Boolean(budgetError)}
+          aria-describedby="catalogue-budget-note"
+          onChange={(event) => {
+            const value = event.target.value;
+            setBudget(value);
+
+            if (value.trim() !== "") {
+              setStatus("conditional");
+            }
+          }}
+        />
+
+        <p id="catalogue-budget-note" className="budget-note">
+          Leave empty to see all prices. Delivery and other charges may be
+          additional.
+        </p>
+
+        {budgetError && (
+          <p className="budget-error" role="alert">
+            {budgetError}
+          </p>
+        )}
+      </div>
+      {(search || category !== "All" || status !== "conditional" || budget) && (
+        <button
+          type="button"
+          className="button secondary"
+          onClick={resetFilters}
+        >
+          Clear filters
+        </button>
+      )}
       <div className="discovery-heading">
         <h2>Discover regional businesses</h2>
 
@@ -266,6 +313,7 @@ export default function CatalogueExplorer() {
             Evidence status
             <select
               value={status}
+              disabled={hasBudget}
               onChange={(event) => setStatus(event.target.value)}
             >
               <option value="conditional">
@@ -280,6 +328,11 @@ export default function CatalogueExplorer() {
 
               <option value="comparison_only">Comparison listings</option>
             </select>
+            {hasBudget && (
+              <small>
+                Clear your price limit to explore other research records.
+              </small>
+            )}
           </label>
         </div>
 
@@ -304,40 +357,29 @@ export default function CatalogueExplorer() {
         ))}
       </div>
 
-      {filteredProducts.length === 0 && (
+      {!budgetError && filteredProducts.length === 0 && (
         <div className="placeholder">
           <h3>No matching products</h3>
 
-          <p>
-            Try another category or search term. Additional historical records
-            are available in the research filters.
-          </p>
-
-          <button
-            type="button"
-            className="button secondary"
-            onClick={resetFilters}
-          >
-            Clear filters
-          </button>
+          <p>Try another search term, category or maximum price.</p>
         </div>
       )}
 
       <div className="discovery-budget">
-        <h2>Shopping on a budget?</h2>
+        <h2>Shopping for several products?</h2>
 
         <p>
-          Compare purchasing opportunities within your spending limits using our
-          basket planning tool.
+          Tell us what you need and your total budget. We will help you find a
+          suitable combination of regional products.
         </p>
 
         <a href="#optimizer" className="button">
-          Find my purchasing plan
+          Build my shopping basket
         </a>
 
         <small>
-          The optimizer currently uses the original historical catalogue.
-          Expanded catalogue integration is in development.
+          Based on documented product prices. Final purchasing costs require
+          confirmation.
         </small>
       </div>
     </div>

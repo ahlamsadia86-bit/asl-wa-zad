@@ -1592,3 +1592,192 @@ summary:focus-visible {
   cursor: pointer;
   padding: 10px 0;
 }
+
+/* Reusable interface icons */
+
+.ui-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.button-with-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+/* Budget Assistant refinements */
+
+.budget-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.budget-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.budget-input-wrapper input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 80px;
+}
+
+.budget-currency {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #46534b;
+  pointer-events: none;
+}
+
+.budget-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+}
+
+.budget-information .ui-icon {
+  color: #80613d;
+  margin-top: 3px;
+}
+
+.budget-remaining {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #edf2eb;
+  color: #234d3c;
+}
+
+.budget-remaining span {
+  font-size: 0.9rem;
+}
+
+.budget-remaining strong {
+  font-size: 1.15rem;
+}
+.discovery-budget-filter {
+  max-width: 480px;
+  margin: 20px 0;
+}
+
+.discovery-budget-filter .budget-note {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.budget-error {
+  color: #9b2929;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.discovery-budget-filter input[aria-invalid="true"] {
+  border-color: #9b2929;
+}
+
+/* Customer-friendly basket results */
+
+.basket-result-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.basket-seller {
+  display: block;
+  margin-top: 5px;
+  color: #46534b;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.plan-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.basket-budget-summary {
+  background: #edf2eb;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 20px 0;
+  color: #234d3c;
+}
+
+.basket-budget-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.basket-budget-row strong {
+  white-space: nowrap;
+}
+
+.basket-budget-summary .plan-price {
+  margin: 6px 0 12px;
+}
+
+.basket-budget-track {
+  height: 9px;
+  background: #d6dfd5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.basket-budget-track > div {
+  height: 100%;
+  background: #234d3c;
+  border-radius: 20px;
+}
+
+.basket-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.basket-notice > div {
+  min-width: 0;
+}
+
+.optimizer-plan .plan-lines li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.optimizer-plan .plan-lines li > strong {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .basket-budget-summary {
+    padding: 14px;
+  }
+
+  .basket-budget-row {
+    font-size: 0.85rem;
+    gap: 10px;
+  }
+
+  .basket-result-heading {
+    font-size: 1.15rem;
+  }
+}
