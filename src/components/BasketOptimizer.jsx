@@ -85,7 +85,7 @@ function OptimizerForm({ mode }) {
       );
 
       if (totalUnits > 6) {
-        throw new Error("Choose no more than six total product units.");
+        throw new Error("Choose no more than twenty total product units.");
       }
 
       const request = {
@@ -130,7 +130,7 @@ function OptimizerForm({ mode }) {
           <legend>01 — What do you need?</legend>
 
           <p className="plan-caption">
-            Choose up to 6 items. Leave unwanted items at 0.
+            Choose up to 20 items. Leave unwanted items at 0.
           </p>
 
           <div className="requirement-list">
@@ -146,7 +146,7 @@ function OptimizerForm({ mode }) {
                     type="number"
                     name={`quantity-${index}`}
                     min="0"
-                    max="6"
+                    max="20"
                     step="1"
                     required
                     defaultValue={
@@ -187,7 +187,8 @@ function OptimizerForm({ mode }) {
               min="0"
               max="1000000"
               step="0.01"
-              defaultValue="200"
+              defaultValue={simulation ? "200" : ""}
+              placeholder="Enter your budget"
               required
             />
           </label>

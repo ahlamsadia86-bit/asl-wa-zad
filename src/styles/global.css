@@ -1855,3 +1855,35 @@ summary:focus-visible {
     transition: none;
   }
 }
+/* Prevent overlapping basket names and prices */
+
+.optimizer-plan .plan-lines li {
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.optimizer-plan .plan-lines li > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.optimizer-plan .plan-lines li > span > strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.optimizer-plan .plan-lines li > strong {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .optimizer-plan .plan-lines li {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .optimizer-plan .plan-lines li > strong {
+    align-self: flex-end;
+  }
+}

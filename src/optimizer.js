@@ -48,7 +48,7 @@ export function validateRequest(r) {
     requireThat(
       ident(v.category) &&
         !seen.has(v.category) &&
-        int(v.quantity, 6) &&
+        int(v.quantity, 20) &&
         v.quantity > 0 &&
         int(v.minimumPackSizeGrams ?? 0),
       "Invalid or duplicate category requirement",
@@ -56,7 +56,7 @@ export function validateRequest(r) {
     seen.add(v.category);
     q += v.quantity;
   }
-  requireThat(q <= 6, "Initial core supports at most six required units");
+  requireThat(q <= 20, "Please choose no more than 20 items per basket");
   requireThat(
     ident(r.fulfilment?.destinationZone) &&
       ["delivery", "pickup"].includes(r.fulfilment?.method),
