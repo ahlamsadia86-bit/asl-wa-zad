@@ -84,7 +84,7 @@ function OptimizerForm({ mode }) {
         0,
       );
 
-      if (totalUnits > 6) {
+      if (totalUnits > 20) {
         throw new Error("Choose no more than twenty total product units.");
       }
 
