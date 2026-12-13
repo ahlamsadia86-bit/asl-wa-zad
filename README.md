@@ -2,150 +2,331 @@
 
 **Know the origin. Support the community.**
 
-A provenance-aware local purchasing and basket optimization application designed to create year-round economic opportunities for independent food producers in Al Dhafra, with Liwa's festivals as the starting point.
+A provenance-aware local purchasing and basket optimization platform designed to help customers discover Al Dhafra food businesses, make informed purchasing decisions and support eligible independent local producers.
 
-**Tatweer Hackathon 2026 — Edition 2 | Track 2: Community | Solo participant**
+**Tatweer Hackathon 2026 — Edition 2**
+
+**Track:** Community | **Participation:** Solo
 
 **Developer:** [Saadiya Ahlam M A Mannan](https://github.com/ahlamsadia86-bit)
 
-**Status (7 December 2026):** Working command-line core; web application and real-world validation in development. No live deployment yet.
+[Live Application](https://asl-wa-zad.vercel.app/) | [GitHub Actions](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions) | [Technical Design](docs/ALG-001_Optimization_Design.md)
 
-## The problem
+## Project Status
 
-Seasonal festivals give local producers opportunities to reach customers. Preliminary research suggests that discovering suitable local products and reconnecting with producers outside festival periods can be difficult, particularly when product origin, availability and delivery terms are unclear. The extent of this problem and its economic effects still require primary research with producers and customers.
+**Updated: 13 December 2026**
 
-## The proposed solution
+| Component | Status |
+|---|---|
+| Responsive React web application | Implemented |
+| Local Basket Optimizer | Implemented |
+| Evidence-aware product catalogue | Implemented |
+| Automated tests | 62/62 passing |
+| Continuous integration | Successful |
+| Production deployment | Available on Vercel |
+| Participant testing | Pilot completed; independent testing in progress |
 
-Asl wa Zad helps customers evaluate purchasing options using product origin, evidence quality, producer eligibility, budget and fulfilment constraints. It is designed to complement existing festival services and online storefronts rather than replace them or process payments itself.
+## 1. The Problem
 
-The flagship **Local Basket Optimizer** compares two plans for the same purchasing requirements:
+Seasonal festivals provide local food producers with opportunities to reach customers. However, preliminary research suggests that discovering suitable regional products and reconnecting with businesses outside festival periods can be challenging.
 
-- **Best Price:** Minimize the total supported purchasing cost, including applicable delivery charges.
-- **Support Local:** Maximize the number of required units attributable to eligible independent Al Dhafra producers, within the customer's budget and accepted additional cost. Prefer the lower total cost when local coverage is equal.
+Customers may encounter fragmented product information, uncertain product origin, unclear availability, inconsistent purchasing conditions and limited visibility of regional producers.
 
-The proposed differentiator is the combination of evidence-aware provenance and producer eligibility with constrained basket optimization and an explicit comparison of purchasing plans. This is an application of established optimization techniques, not a claim to have invented branch-and-bound or to be the first such system worldwide.
+Asl wa Zad addresses these challenges through a centralized, evidence-aware discovery and purchasing decision-support experience.
 
-## What works today
+The extent of these challenges and their economic consequences remains subject to further primary research.
 
-- Deterministic, bounded combination search with branch-and-bound pruning and reproducible tie-breaking.
-- Integer-fils cost calculation, category and quantity requirements, known stock limits, origin requirements and seller-level delivery rules.
-- Separate feasible, conditional, no-match and search-incomplete outcomes; unresolved information is not silently treated as confirmed.
-- Historical catalogue ingestion, JSON Schema and Ajv validation, and evidence normalization without modifying the source snapshot.
-- Evidence references linking normalized records to original public sources.
-- Automated tests and a repeatable synthetic benchmark.
+## 2. The Solution
 
-See the [optimization design](docs/ALG-001_Optimization_Design.md) for the mathematical model, pseudocode, complexity and implementation limits.
+Asl wa Zad brings regional business discovery, product information, budget-based exploration and basket optimization into a single platform.
 
-## Evidence and current catalogue
+Rather than replacing existing storefronts or processing payments, it helps customers evaluate purchasing options and directs them to original seller websites.
 
-The historical FE-001 snapshot contains 16 product candidates from four sellers. These are dated research observations, not a live inventory.
+The platform distinguishes between recorded product information, seller-declared claims, independently confirmed evidence and unresolved purchasing conditions.
 
-| Classification                                                 | Records |
-| -------------------------------------------------------------- | ------: |
-| Conditional candidates (historical purchase controls observed) |       7 |
-| Excluded (historically sold out)                               |       6 |
-| Quarantined (requires evidence rechecking)                     |       3 |
-| Confirmed optimizer inputs                                     |       0 |
-| Confirmed eligible independent producers                       |       0 |
-| Known delivery rules                                           |       0 |
+## 3. Key Features
 
-The authentic catalogue currently supports conditional exploration, not a confirmed affordable local-support basket. Prices, stock and delivery conditions require rechecking. A seller's regional identity does not establish product-level origin or independent producer eligibility.
+### Regional Business Discovery
 
-All records in the synthetic fixtures, synthetic demo and benchmark are illustrative only. They are not evidence of genuine offers, measured economic impact or real transactions.
+- Discover food businesses across Al Dhafra.
+- Explore regional businesses and associated products.
+- Access original seller websites.
+- Review source-linked product and purchasing information.
 
-## Run the working core
+### Budget-Based Product Exploration
 
-Prerequisites: Node.js 22 or newer and npm. The initial standalone core was tested on Node.js 22.16.0; Node.js 24 is the planned development target. A fresh installation requires the committed dependencies (Ajv and ajv-formats).
+- Explore products within a specified budget.
+- Filter available conditional candidates by product category.
+- Identify recorded merchandise costs without treating unknown charges as zero.
+
+### Local Basket Optimizer
+
+The flagship feature compares purchasing plans using:
+
+- Product categories and required quantities.
+- Minimum pack sizes.
+- Customer budget.
+- Maximum acceptable additional spending.
+- Product origin and evidence strength.
+- Producer eligibility.
+- Stock and purchasing constraints.
+- Delivery and pickup conditions.
+
+Two optimization objectives are supported:
+
+**Best Price:** Minimize supported purchasing costs while satisfying the customer's requirements.
+
+**Support Local:** Maximize required units attributable to eligible independent local producers within the customer's budget and accepted additional cost, preferring lower costs when local coverage is equal.
+
+### Authentic Product Mode
+
+Explore baskets using researched product records.
+
+The application explicitly identifies conditional results when stock, delivery fees, minimum-order requirements or other purchasing conditions remain unresolved.
+
+### Local-Support Simulation
+
+A clearly labelled fictional scenario demonstrates how changes in budget and local-support preferences can affect purchasing recommendations.
+
+Simulated results are not represented as actual market offers, confirmed local spending or measured economic impact.
+
+## 4. Technical Differentiation
+
+Asl wa Zad combines established optimization techniques with evidence-aware purchasing constraints.
+
+Its differentiating features include:
+
+- Deterministic bounded search with branch-and-bound pruning.
+- Integer-fils monetary calculations.
+- Evidence-aware catalogue normalization.
+- Reproducible recommendation ranking.
+- Explicit handling of unknown purchasing conditions.
+- Separate feasible, conditional, no-match and search-incomplete outcomes.
+- Producer eligibility checks that prevent unsupported local-impact claims.
+- Re-evaluation of purchasing requirements when product information changes.
+
+This represents a practical application of established techniques rather than a claim of inventing a new optimization algorithm.
+
+## 5. Research and Catalogue Evidence
+
+The expanded research catalogue contains 26 product records.
+
+| Classification | Records |
+|---|---:|
+| Total research records | 26 |
+| Conditional browser candidates | 13 |
+| Withheld records | 13 |
+| Confirmed optimizer inputs | 0 |
+| Confirmed eligible independent producers | 0 |
+| Known delivery rules | 0 |
+
+The catalogue represents dated research observations rather than a real-time inventory.
+
+Recorded prices, stock, origin, delivery charges and seller eligibility may require confirmation before purchasing.
+
+The authentic catalogue currently supports conditional exploration. The local-support simulation demonstrates the intended optimization behavior separately.
+
+## 6. Technical Architecture
+
+The application follows a modular architecture:
+
+```text
+Research Catalogue and Source Evidence
+                  |
+                  v
+       JSON Schema / Ajv Validation
+                  |
+                  v
+       Evidence-Aware Normalization
+                  |
+                  v
+        Browser Product Catalogue
+                  |
+                  v
+          React User Interface
+                  |
+                  v
+          Local Basket Optimizer
+                  |
+                  v
+    Purchasing Plans and Explanations
+```
+
+The optimization engine operates independently of the presentation layer, enabling reproducible testing and future integration with additional data sources.
+
+## 7. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React 19 | Responsive user interface |
+| JavaScript ES Modules | Application and optimization logic |
+| Vite 8 | Development and production builds |
+| Node.js | Development and automated testing |
+| JSON | Structured research catalogue |
+| JSON Schema and Ajv | Data validation |
+| CSS | Responsive interface styling |
+| Git and GitHub | Version control |
+| GitHub Actions | Continuous integration |
+| Vercel | Production deployment |
+
+No paid API, database credentials or payment integration is required to run the current prototype.
+
+## 8. Automated Testing and Technical Validation
+
+Technical verification at commit `86ae339` confirmed successful local and continuous integration execution.
+
+| Metric | Local | GitHub CI |
+|---|---:|---:|
+| Tests executed | 62 | 62 |
+| Tests passed | 62 | 62 |
+| Failed tests | 0 | 0 |
+| Test suite duration | 461.872 ms | 242.948 ms |
+| Production build | Passed | Passed |
+
+[View verified GitHub Actions Run #13](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions/runs/48976684323)
+
+Test scenarios include:
+
+- Budget boundary conditions.
+- Stock restrictions.
+- Unknown delivery fees.
+- Seller-level purchasing conditions.
+- Origin and producer eligibility restrictions.
+- Catalogue validation and evidence normalization.
+- Deterministic optimization results.
+- Search-limit disclosure.
+- Reference comparisons across 100 deterministic synthetic cases.
+- Authentic conditional basket calculations.
+
+The reported durations relate to automated test execution, not end-user response times.
+
+Passing automated tests establishes correctness within the tested scenarios, not universal correctness or demonstrated economic impact.
+
+## 9. Getting Started
+
+### Prerequisites
+
+- Node.js 22 or newer.
+- npm.
+- Git.
+
+Use a Node.js version compatible with the installed Vite release.
+
+### Installation
 
 ```bash
 git clone https://github.com/ahlamsadia86-bit/asl-wa-zad.git
 cd asl-wa-zad
 npm ci
+```
+
+### Start the development server
+
+```bash
+npm run dev
+```
+
+### Run automated tests
+
+```bash
 npm test
 ```
 
-Run the historical catalogue validator and normalization module:
+### Build for production
 
 ```bash
-node src/data/validateSnapshot.js
-node src/data/normalizeCatalogue.js
+npm run build
 ```
 
-Run the clearly labelled synthetic comparison and benchmark:
+### Preview the production build
+
+```bash
+npm run preview
+```
+
+### Run the synthetic optimization demonstration
 
 ```bash
 npm run demo
-node benchmark.js
 ```
 
-No paid API, credentials or database is required for the current command-line core. A React interface and deployment are planned, not yet implemented.
+## 10. Community Impact
 
-## Technical architecture and repository structure
+Asl wa Zad aims to improve regional business discovery and make local purchasing decisions more transparent.
 
-```text
-Historical catalogue + source references
-        |
-JSON Schema / Ajv validation
-        |
-Evidence normalization
-        |
-Bounded basket optimizer
-        |
-Plans, uncertainty reasons and potential impact indicators
-```
+The proposed community-impact indicators include:
 
-| File                                                                               | Purpose                                               |
-| ---------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| [src/optimizer.js](src/optimizer.js)                                               | Constraints, cost, search, ranking and diagnostics    |
-| [src/data/catalogue.snapshot.json](src/data/catalogue.snapshot.json)               | Historical product evidence                           |
-| [src/data/catalogue.snapshot.schema.json](src/data/catalogue.snapshot.schema.json) | Catalogue structure rules                             |
-| [src/data/validateSnapshot.js](src/data/validateSnapshot.js)                       | Structural and semantic checks                        |
-| [src/data/normalizeCatalogue.js](src/data/normalizeCatalogue.js)                   | Evidence-aware conversion into conditional candidates |
-| [tests/](tests/)                                                                   | Optimizer, catalogue and normalization tests          |
-| [demo.js](demo.js)                                                                 | Synthetic plan comparison                             |
-| [benchmark.js](benchmark.js)                                                       | Synthetic performance benchmark                       |
-| [docs/](docs/)                                                                     | Algorithm specification and initial execution logs    |
+- Newly discovered regional businesses.
+- Independent participant task completion.
+- Perceived usefulness of purchasing tools.
+- Eligible local product units fulfilled.
+- Differences between lowest-cost and local-support plans.
+- Potential attributable local product spending.
 
-Current stack: JavaScript (ES modules), Node.js, JSON, JSON Schema, Ajv, built-in Node.js test runner, Git and GitHub.
+Participant testing has been initiated through a structured usability questionnaire covering five core application tasks.
 
-Planned stack: React, Vite, browser testing, GitHub Actions and low-cost web deployment.
+A pilot submission has been verified. Independent participant results will be reported after genuine testing and consent review.
 
-## Testing and proof
+Potential local spending must not be interpreted as actual producer revenue. No confirmed partnership, completed independent participant test or measured economic uplift is claimed at this stage.
 
-Latest local run shows: **44/44 tests passed, 0 failed, 0 skipped**, with a total suite duration of 622.273 ms. The 44 tests comprise 26 optimizer, nine catalogue validation and nine normalization tests. One optimizer test compares results with an independent exhaustive reference across 100 seeded synthetic cases.
+## 11. Sustainability
 
-The [normalization implementation commit](https://github.com/ahlamsadia86-bit/asl-wa-zad/commit/51b6fc4) contains the historical catalogue integration tests. Run `npm ci` and `npm test` to reproduce the checks. The [initial test log](docs/test-results.txt) relates to the earlier 26-test core, not the latest 44-test suite. Automated GitHub Actions verification and browser/device benchmarks are pending.
+The prototype uses an open-source, low-cost architecture.
 
-These tests support technical correctness within the tested scenarios. They do not demonstrate actual sales, community adoption or verified real-time purchasing feasibility.
+The proposed maintenance approach includes:
 
-## Intended community impact and sustainability
+- Versioned product records.
+- Source-linked evidence.
+- Periodic catalogue revalidation.
+- Automated checks before publication.
+- Future producer-assisted information updates.
 
-The project aims to improve discovery of independent local producers and make purchasing trade-offs transparent. Planned impact measures include eligible local units fulfilled, percentage-point improvement in local coverage, additional purchasing cost, potential attributable product spending and distinct eligible producers reached. User task completion and discovery will also be assessed through consented usability testing where participants are available.
+The platform is intended to complement existing businesses and storefronts without requiring them to migrate to a new payment or inventory system.
 
-Potential attributable spending is not actual producer revenue or profit. No confirmed partnership, participant testing or measured economic uplift is claimed at this stage.
+## 12. Current Limitations
 
-The proposed maintenance approach uses a versioned, source-linked catalogue, periodic rechecks, validation before publication and open-source code with a low-cost deployment model. Operational maintenance still needs to be demonstrated.
+- Product records are not real-time inventory.
+- Confirmed independent producer eligibility remains unresolved.
+- Final purchasing costs may depend on seller confirmation.
+- The optimizer supports up to 20 required items per basket and 30 candidate products.
+- Search is bounded, and incomplete searches are explicitly disclosed.
+- Cross-category automatic substitutions are not supported.
+- The prototype does not process orders or payments.
+- Further independent participant testing and producer validation are required.
 
-## Roadmap
+A no-match result applies only to the reviewed catalogue and selected purchasing requirements, not the entire regional market.
 
-| Milestone                       | Planned deliverables                                                                                                                                             |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Check-in 2 — 10 December 2026   | Repository, development plan and first implementation evidence                                                                                                   |
-| Working core — 15 December 2026 | Expanded and reviewed catalogue, responsive interface, optimizer integration, evidence explanations, seller links, automated testing and demonstrable deployment |
-| Final MVP — 19 December 2026    | End-to-end testing, catalogue review, participant feedback where available, impact evidence, maintenance documentation and demonstration                         |
+## 13. Development Roadmap
 
-Dates reflect the organizer's Check-in 2 instructions; deliverables are project targets, not completed achievements.
+| Milestone | Status |
+|---|---|
+| Problem selection and preliminary research | Completed |
+| Technical design and initial optimizer | Completed |
+| Responsive application development | Implemented |
+| Expanded evidence-aware catalogue | Implemented |
+| Deployment and automated technical verification | Completed |
+| Working core milestone — 15 December | In preparation |
+| Final MVP submission — 19 December | Upcoming |
+| Hackathon finals — 25–27 December | Upcoming |
 
-## Current limitations
+## 14. AI-Use Disclosure
 
-The optimizer currently supports up to six required units and 30 candidate products, with a default search-node cap. It handles supported flat, free or unknown delivery fees and explicit minimum-order and free-delivery thresholds. It does not yet support preorders or automatic cross-category substitutions. An interrupted search is disclosed instead of claiming global optimality. A no-match result applies only to the reviewed catalogue and request, not the entire market.
+ChatGPT assisted with research synthesis, project planning, mathematical design, implementation guidance, catalogue validation, testing and documentation.
 
-The application does not currently provide a customer web interface, saved baskets, real-time inventory, payment processing or a hosted service. Authentic actionable offers, independent producer eligibility and fulfilment evidence must be reviewed before the intended local-support comparison can be demonstrated with real data.
+The solo participant reviewed the project direction, integrated and tested the implementation, validated evidence and maintained the GitHub repository.
 
-## AI-use disclosure
+AI-generated materials and synthetic datasets are not represented as independent field research or genuine real-world validation.
 
-ChatGPT assisted with research synthesis, project planning, mathematical design, initial implementation, catalogue validation and normalization code, tests and documentation. The solo participant reviewed the project direction, integrated the code locally, executed tests and committed the work through the registered GitHub account. AI-generated material and synthetic data are not represented as independent field research or real-world validation.
+## 15. License
 
-## License
+The project software is released under the [MIT License](LICENSE).
 
-The project software is released under the [MIT License](LICENSE). Third-party materials and source content remain subject to their respective rights. Private research evidence and personal contact information are not included in the public repository.
+Third-party source materials remain subject to their respective rights.
+
+Private research evidence, participant contact information and recordings are not included in the public repository.
+
+---
+
+**Asl wa Zad | أصل وزاد**
+
+Know the origin. Support the community.
