@@ -14,17 +14,17 @@ A provenance-aware local purchasing and basket optimization platform designed to
 
 ## Project Status
 
-**Updated: 13 December 2026**
+**Updated: 14 December 2026**
 
 | Component | Status |
 |---|---|
 | Responsive React web application | Implemented |
 | Local Basket Optimizer | Implemented |
 | Evidence-aware product catalogue | Implemented |
-| Automated tests | 62/62 passing |
+| Automated tests | 71/71 passing (GitHub CI #16) |
 | Continuous integration | Successful |
-| Production deployment | Available on Vercel |
-| Participant testing | Pilot completed; independent testing in progress |
+| Production deployment | Available on Vercel; 10/10 developer-confirmed acceptance checks |
+| Participant testing | Three external participants completed baseline testing; follow-up requested |
 
 ## 1. The Problem
 
@@ -45,6 +45,12 @@ Rather than replacing existing storefronts or processing payments, it helps cust
 The platform distinguishes between recorded product information, seller-declared claims, independently confirmed evidence and unresolved purchasing conditions.
 
 ## 3. Key Features
+
+### Guided Shopping Journey
+
+- Four-step homepage guide: discover, set your budget, build your basket, and check purchasing conditions with the seller.
+- Consistent React SVG category illustrations and simplified navigation.
+- Direct entry to the fictional local-support simulation, with authentic shopping shortcuts returning to authentic mode.
 
 ### Regional Business Discovery
 
@@ -86,7 +92,9 @@ The application explicitly identifies conditional results when stock, delivery f
 
 ### Local-Support Simulation
 
-A clearly labelled fictional scenario demonstrates how changes in budget and local-support preferences can affect purchasing recommendations.
+A clearly labelled fictional scenario demonstrates how changes in budget and local-support preferences can affect purchasing recommendations. The dedicated simulation catalogue contains 11 fictional candidates across five categories: dates, cookies, date halwa, date seed coffee and Sidr honey.
+
+The original four-date example is retained as editable default inputs (AED 200 budget, AED 30 additional allowance, 200g minimum pack size). Mixed-category baskets are supported by the same optimizer. The simulation assumes delivery to Abu Dhabi, zero delivery fee and no minimum order. All prices, stock and eligibility assumptions are fictional.
 
 Simulated results are not represented as actual market offers, confirmed local spending or measured economic impact.
 
@@ -173,17 +181,19 @@ No paid API, database credentials or payment integration is required to run the 
 
 ## 8. Automated Testing and Technical Validation
 
-Technical verification at commit `86ae339` confirmed successful local and continuous integration execution.
+Technical verification at application commit [`a219a05`](https://github.com/ahlamsadia86-bit/asl-wa-zad/commit/a219a05101c6a19ff315c33afe11b5ca6da450f3) confirmed successful GitHub CI and Vercel deployment. Local regression checks and 10/10 interactive production acceptance checks were confirmed by the developer.
 
-| Metric | Local | GitHub CI |
-|---|---:|---:|
-| Tests executed | 62 | 62 |
-| Tests passed | 62 | 62 |
-| Failed tests | 0 | 0 |
-| Test suite duration | 461.872 ms | 242.948 ms |
-| Production build | Passed | Passed |
+| Metric | GitHub CI (run #16) |
+|---|---:|
+| Tests executed | 71 |
+| Tests passed | 71 |
+| Failed tests | 0 |
+| Test suite duration | 381.459 ms |
+| Frontend build | Passed (187 ms) |
 
-[View verified GitHub Actions Run #13](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions/runs/48976684323)
+[View verified GitHub Actions Run #16](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions/runs/49235578979)
+
+The previous full technical baseline of 62 passing tests is preserved in [run #13](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions/runs/48976684323).
 
 Test scenarios include:
 
@@ -196,7 +206,10 @@ Test scenarios include:
 - Deterministic optimization results.
 - Search-limit disclosure.
 - Reference comparisons across 100 deterministic synthetic cases.
-- Authentic conditional basket calculations.
+- Authentic conditional basket calculations (AED 139 recorded merchandise subtotal).
+- Catalogue category classification.
+- Five-category fictional simulation, mixed baskets and reproducibility of the original AED 200 and AED 150 examples.
+- Simulation stock, pack-weight, eligibility and budget constraints.
 
 The reported durations relate to automated test execution, not end-user response times.
 
@@ -263,11 +276,38 @@ The proposed community-impact indicators include:
 - Differences between lowest-cost and local-support plans.
 - Potential attributable local product spending.
 
-Participant testing has been initiated through a structured usability questionnaire covering five core application tasks.
+### Participant Validation and Iterative Development
 
-A pilot submission has been verified. Independent participant results will be reported after genuine testing and consent review.
+Three external participants completed structured baseline usability testing across five practical application tasks, using Android, iPhone and tablet devices. The developer pilot is excluded.
 
-Potential local spending must not be interpreted as actual producer revenue. No confirmed partnership, completed independent participant test or measured economic uplift is claimed at this stage.
+The participants represented a recent engineering graduate, a university student and a school teacher with different everyday shopping needs. Only aggregate, anonymized findings are reported here.
+
+| Validation metric | Result |
+|---|---:|
+| Genuine external participants | 3 |
+| Independent authentic basket completion | 3/3 |
+| Successful seller website access | 3/3 |
+| Confirmed new regional business discovery | 2/3 (one unsure) |
+| Would consider future use | 3/3 |
+| Average basket usefulness | 4.67/5 |
+| Average purchasing clarity | 4.33/5 |
+| Average ease of use | 3.33/5 |
+
+All three independently generated an authentic basket with an AED 139 recorded merchandise subtotal and recognized that final purchasing conditions required seller confirmation. Some discovery and simulation tasks required assistance.
+
+### Feedback-driven improvements
+
+Baseline feedback identified opportunities to improve onboarding, navigation and simulation discoverability. The following improvements were implemented and deployed on 14 December 2026:
+
+- Four-step guided shopping journey.
+- Consistent React SVG product-category illustrations.
+- Simplified navigation and direct simulation access.
+- Expanded simulation covering five categories and eleven fictional candidates.
+- Corrected catalogue category classification.
+
+The updated application passed 71 automated tests and ten developer-confirmed production acceptance checks. Focused follow-up usability testing has been requested; results are pending. The baseline ratings above do not measure the improved interface.
+
+These preliminary findings are based on a small, nonrepresentative sample. Potential local spending must not be interpreted as actual producer revenue. No confirmed partnership, completed purchase or measured economic uplift is claimed.
 
 ## 11. Sustainability
 
@@ -292,7 +332,8 @@ The platform is intended to complement existing businesses and storefronts witho
 - Search is bounded, and incomplete searches are explicitly disclosed.
 - Cross-category automatic substitutions are not supported.
 - The prototype does not process orders or payments.
-- Further independent participant testing and producer validation are required.
+- Further usability retesting and producer validation are required.
+- The simulation uses fictional assumptions and is limited to its illustrative delivery scenario.
 
 A no-match result applies only to the reviewed catalogue and selected purchasing requirements, not the entire regional market.
 
@@ -304,7 +345,10 @@ A no-match result applies only to the reviewed catalogue and selected purchasing
 | Technical design and initial optimizer | Completed |
 | Responsive application development | Implemented |
 | Expanded evidence-aware catalogue | Implemented |
-| Deployment and automated technical verification | Completed |
+| Deployment and automated technical verification | Completed (71 tests) |
+| Baseline participant testing | Completed (three external testers) |
+| Feedback-driven interface improvements | Implemented and deployed |
+| Focused usability retesting | Requested; results pending |
 | Working core milestone — 15 December | In preparation |
 | Final MVP submission — 19 December | Upcoming |
 | Hackathon finals — 25–27 December | Upcoming |
