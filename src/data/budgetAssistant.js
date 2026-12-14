@@ -1,13 +1,14 @@
 export function getShoppingCategory(product) {
   const category = String(product.category ?? "").toLowerCase();
 
-  if (/date/.test(category)) return "Dates";
   if (/honey/.test(category)) return "Honey";
   if (/coffee/.test(category)) return "Coffee";
 
-  if (/cookie|cake|bakery|sweet|dessert|pastry|chocolate/.test(category)) {
+  if (/cookie|cake|bakery|sweet|dessert|pastry|chocolate|halwa|halawa/.test(category)) {
     return "Bakery & sweets";
   }
+
+  if (/date/.test(category)) return "Dates";
 
   return "Other";
 }

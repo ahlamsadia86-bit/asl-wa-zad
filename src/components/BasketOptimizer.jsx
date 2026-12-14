@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { optimizeBasket } from "../optimizer.js";
 import catalogue from "../data/catalogue.browser.json";
-import { exampleProducts, rule } from "../../tests/fixtures.js";
+import { simulationProducts, simulationDeliveryRules, simulationCatalogueVersion } from "../data/simulationCatalogue.js";
 import OptimizerResults from "./OptimizerResults.jsx";
 import Icon from "./ui/Icon.jsx";
 
@@ -32,20 +32,16 @@ function readable(value) {
 function OptimizerForm({ mode }) {
   const simulation = mode === "simulation";
 
-  const products = simulation ? exampleProducts : catalogue.optimizerInputs;
+  const products = simulation ? simulationProducts : catalogue.optimizerInputs;
 
-  const rules = simulation ? [rule()] : catalogue.deliveryRules;
+  const rules = simulation ? simulationDeliveryRules : catalogue.deliveryRules;
 
   const categories = [
     ...new Set(products.map((product) => product.category)),
   ].sort();
 
   const names = simulation
-    ? {
-        ordinary: "Example non-local dates",
-        local: "Example local dates",
-        expensive: "Example premium local dates",
-      }
+    ? Object.fromEntries(simulationProducts.map((product) => [product.productId, product.name]))
     : Object.fromEntries(
         catalogue.products.map((product) => [product.productId, product.name]),
       );
@@ -105,7 +101,7 @@ function OptimizerForm({ mode }) {
 
       const response = optimizeBasket(request, products, rules, {
         catalogueVersion: simulation
-          ? "synthetic-demo-0.1"
+          ? simulationCatalogueVersion
           : catalogue.snapshotId,
       });
 
@@ -164,7 +160,7 @@ function OptimizerForm({ mode }) {
                     max="1000000"
                     step="1"
                     required
-                    defaultValue={simulation ? 200 : 0}
+                    defaultValue={simulation && category === defaultCategory ? 200 : 0}
                   />
                 </label>
               </div>
@@ -217,7 +213,7 @@ function OptimizerForm({ mode }) {
 
           <label className="optimizer-checkbox">
             <input type="checkbox" name="eligibleOnly" />
-            Only include confirmed independent local producers
+            {simulation ? "Only include fictional eligible local producers" : "Only include confirmed independent local producers"}
           </label>
           {!simulation && (
             <small>
@@ -279,9 +275,7 @@ function OptimizerForm({ mode }) {
   );
 }
 
-export default function BasketOptimizer() {
-  const [mode, setMode] = useState("authentic");
-
+export default function BasketOptimizer({ mode, onModeChange }) {
   return (
     <div className="basket-optimizer">
       <p>
@@ -295,7 +289,7 @@ export default function BasketOptimizer() {
         <select
           id="optimizer-mode"
           value={mode}
-          onChange={(event) => setMode(event.target.value)}
+          onChange={(event) => onModeChange(event.target.value)}
         >
           <option value="authentic">Shop with real products</option>
 
@@ -319,8 +313,10 @@ export default function BasketOptimizer() {
             <strong>Simulation mode</strong>
 
             <p>
-              Uses fictional products, prices and eligibility assumptions to
-              demonstrate the algorithm. No actual community impact is claimed.
+              Explore five categories using fictional products, prices, stock and
+              producer eligibility. This example assumes Abu Dhabi delivery with
+              no delivery fee or minimum order. It does not represent actual
+              offers, purchases or community impact.
             </p>
           </>
         )}

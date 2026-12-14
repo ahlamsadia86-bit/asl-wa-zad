@@ -1111,6 +1111,7 @@ summary:focus-visible {
   min-height: 138px;
   border-radius: 14px;
   background: #f1ebde;
+  color: var(--green);
   font-size: 48px;
 }
 
@@ -1886,4 +1887,27 @@ summary:focus-visible {
   .optimizer-plan .plan-lines li > strong {
     align-self: flex-end;
   }
+}
+
+/* UX-002: guided shopping journey. Reuses feature-card and button styles. */
+.shopping-guide .section-title { margin-bottom: 8px; }
+.shopping-guide-intro { color: var(--muted); margin-bottom: 24px; }
+.feature-grid.shopping-guide-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.shopping-step { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 22px; }
+.shopping-step-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; color: var(--green); background: #e8efe8; }
+.shopping-step-number { font-size: 12px; letter-spacing: .08em; margin: 4px 0 0; }
+.shopping-step h3, .shopping-step p { margin: 0; }
+.shopping-step p { color: var(--muted); }
+.shopping-guide-simulation { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 22px; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: #e9efe7; }
+.shopping-guide-simulation > div { flex: 1 1 280px; min-width: 0; }
+.shopping-guide-simulation h3 { color: var(--green); margin-bottom: 8px; }
+.shopping-guide-simulation p { margin-bottom: 6px; }
+.shopping-guide-simulation small { display: block; color: var(--muted); }
+.shopping-guide-simulation .button { max-width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 1050px) {
+  .feature-grid.shopping-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .feature-grid.shopping-guide-grid { grid-template-columns: minmax(0, 1fr); }
+  .shopping-guide-simulation .button { width: 100%; }
 }

@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import Icon from "./ui/Icon.jsx";
 import catalogue from "../data/catalogue.review.public.json";
 import {
   getShoppingCategory as getCategory,
@@ -33,23 +34,23 @@ function readable(value) {
   return String(value ?? "Unknown").replaceAll("_", " ");
 }
 
+const categoryIcons = {
+  Dates: "dates",
+  Honey: "honey",
+  "Bakery & sweets": "sweets",
+  Coffee: "coffee",
+  Other: "basket",
+};
+
 function ProductCard({ product }) {
   const evidenceDialog = useRef(null);
   const category = getCategory(product);
-
-  const icons = {
-    Dates: "🌴",
-    Honey: "🍯",
-    "Bakery & sweets": "🍪",
-    Coffee: "☕",
-    Other: "🛍️",
-  };
 
   return (
     <article className="discovery-card">
       <div className="discovery-card-main">
         <div className="category-illustration" aria-hidden="true">
-          {icons[category]}
+          <Icon name={categoryIcons[category] ?? "basket"} size="1em" />
         </div>
 
         <div className="discovery-card-content">
@@ -160,7 +161,7 @@ function ProductCard({ product }) {
   );
 }
 
-export default function CatalogueExplorer() {
+export default function CatalogueExplorer({ onOpenBasket }) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [status, setStatus] = useState("conditional");
@@ -373,7 +374,7 @@ export default function CatalogueExplorer() {
           suitable combination of regional products.
         </p>
 
-        <a href="#optimizer" className="button">
+        <a href="#optimizer" className="button" onClick={onOpenBasket}>
           Build my shopping basket
         </a>
 

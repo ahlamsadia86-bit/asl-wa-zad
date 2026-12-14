@@ -87,3 +87,30 @@ test("remaining budget does not imply final affordability", () => {
 
   assert.deepEqual(products, original);
 });
+
+test("reviewed catalogue categories are classified by product type", () => {
+  const expected = {
+    cookie: "Bakery & sweets",
+    sidr_honey: "Honey",
+    samar_honey: "Honey",
+    dates: "Dates",
+    date_halwa: "Bakery & sweets",
+    date_seed_coffee: "Coffee",
+    freeze_dried_dates: "Dates",
+    freeze_dried_figs: "Other",
+    fresh_figs: "Other",
+  };
+
+  for (const [category, label] of Object.entries(expected)) {
+    assert.equal(getShoppingCategory({ category }), label, category);
+  }
+
+  const candidates = [
+    { productId: "coffee", category: "date_seed_coffee", priceFils: 1000, reviewStatus: "conditional" },
+    { productId: "halwa", category: "date_halwa", priceFils: 1200, reviewStatus: "conditional" },
+    { productId: "dates", category: "dates", priceFils: 1300, reviewStatus: "conditional" },
+  ];
+  assert.deepEqual(findBudgetProducts(candidates, "Coffee", "50").map(p => p.productId), ["coffee"]);
+  assert.deepEqual(findBudgetProducts(candidates, "Bakery & sweets", "50").map(p => p.productId), ["halwa"]);
+  assert.deepEqual(findBudgetProducts(candidates, "Dates", "50").map(p => p.productId), ["dates"]);
+});
