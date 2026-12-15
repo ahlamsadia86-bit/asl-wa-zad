@@ -10,11 +10,11 @@ A provenance-aware local purchasing and basket optimization platform designed to
 
 **Developer:** [Saadiya Ahlam M A Mannan](https://github.com/ahlamsadia86-bit)
 
-[Live Application](https://asl-wa-zad.vercel.app/) | [GitHub Actions](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions) | [Technical Design](docs/ALG-001_Optimization_Design.md)
+[Live Application](https://asl-wa-zad.vercel.app/) | [Watch Milestone 3 Demo](https://youtu.be/lRVEAGjX5L4) | [GitHub Actions](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions) | [Technical Design](docs/ALG-001_Optimization_Design.md)
 
 ## Project Status
 
-**Updated: 14 December 2026**
+**Updated: 15 December 2026**
 
 | Component | Status |
 |---|---|
@@ -24,7 +24,8 @@ A provenance-aware local purchasing and basket optimization platform designed to
 | Automated tests | 71/71 passing (GitHub CI #16) |
 | Continuous integration | Successful |
 | Production deployment | Available on Vercel; 10/10 developer-confirmed acceptance checks |
-| Participant testing | Three external participants completed baseline testing; follow-up requested |
+| Participant testing | Four external participants; one successful focused follow-up reported |
+| Developer demonstration | [Watch the narrated working-core demo](https://youtu.be/lRVEAGjX5L4) |
 
 ## 1. The Problem
 
@@ -278,22 +279,22 @@ The proposed community-impact indicators include:
 
 ### Participant Validation and Iterative Development
 
-Three external participants completed structured baseline usability testing across five practical application tasks, using Android, iPhone and tablet devices. The developer pilot is excluded.
+Four external participants completed structured initial usability testing across five practical application tasks, using Android, iPhone and tablet devices. The developer pilot is excluded. The first three responses informed the 14 December release; a fourth response was received subsequently. These initial responses are separate from focused follow-up testing and should not be interpreted as a controlled comparison of two releases.
 
-The participants represented a recent engineering graduate, a university student and a school teacher with different everyday shopping needs. Only aggregate, anonymized findings are reported here.
+The participants represented a Computer Engineering graduate, a Cybersecurity Engineering student, a Chemical Engineering student and a school teacher, with motivations including affordable everyday spending, family shopping and regional business discovery. Only anonymized findings are summarized here.
 
 | Validation metric | Result |
 |---|---:|
-| Genuine external participants | 3 |
-| Independent authentic basket completion | 3/3 |
-| Successful seller website access | 3/3 |
-| Confirmed new regional business discovery | 2/3 (one unsure) |
-| Would consider future use | 3/3 |
-| Average basket usefulness | 4.67/5 |
-| Average purchasing clarity | 4.33/5 |
-| Average ease of use | 3.33/5 |
+| Genuine external participants | 4 |
+| Independent completion of the requested authentic basket | 3/4 |
+| Successful seller website access | 3/4 |
+| Confirmed new regional business discovery | 2/4 (one unsure, one no) |
+| Would consider future use | 3 yes, 1 maybe |
+| Average basket usefulness | 4.25/5 |
+| Average purchasing clarity | 4.00/5 |
+| Average ease of use | 3.25/5 |
 
-All three independently generated an authentic basket with an AED 139 recorded merchandise subtotal and recognized that final purchasing conditions required seller confirmation. Some discovery and simulation tasks required assistance.
+Three of the four independently generated the requested authentic basket with an AED 139 recorded merchandise subtotal and recognized that final purchasing conditions required seller confirmation. The fourth reported independently generating a different basket, but did not complete the budget-filter task or open the seller website and mistook a merchandise subtotal for confirmed purchasing cost. Some discovery and simulation tasks required assistance. These findings identify remaining opportunities to improve the clarity of filters and purchasing conditions.
 
 ### Feedback-driven improvements
 
@@ -305,7 +306,15 @@ Baseline feedback identified opportunities to improve onboarding, navigation and
 - Expanded simulation covering five categories and eleven fictional candidates.
 - Corrected catalogue category classification.
 
-The updated application passed 71 automated tests and ten developer-confirmed production acceptance checks. Focused follow-up usability testing has been requested; results are pending. The baseline ratings above do not measure the improved interface.
+The updated application passed 71 automated tests and ten developer-confirmed production acceptance checks.
+
+### Focused follow-up validation
+
+One returning participant reported completing all follow-up tasks independently, including locating and using the expanded simulation. They rated ease of use 4/5, unchanged from their initial rating, and reported easier navigation, clearer buttons and instructions, and understandable comparison results. Their initial simulation task had required assistance. This is encouraging self-reported evidence from one returning participant, not a controlled measurement of first-time usability. A second follow-up response is pending.
+
+### Working-core demonstration
+
+[Watch the narrated Milestone 3 demonstration](https://youtu.be/lRVEAGjX5L4). The developer recorded the working application, including authentic and fictional scenarios and the technical and participant-validation evidence available at recording time. The written results above include the subsequently received fourth initial response and first follow-up response.
 
 These preliminary findings are based on a small, nonrepresentative sample. Potential local spending must not be interpreted as actual producer revenue. No confirmed partnership, completed purchase or measured economic uplift is claimed.
 
@@ -346,9 +355,10 @@ A no-match result applies only to the reviewed catalogue and selected purchasing
 | Responsive application development | Implemented |
 | Expanded evidence-aware catalogue | Implemented |
 | Deployment and automated technical verification | Completed (71 tests) |
-| Baseline participant testing | Completed (three external testers) |
+| Initial participant testing | Completed (four external testers) |
 | Feedback-driven interface improvements | Implemented and deployed |
-| Focused usability retesting | Requested; results pending |
+| Focused usability retesting | One independent follow-up reported; second pending |
+| Developer working-core demonstration | Recorded and linked |
 | Working core milestone — 15 December | In preparation |
 | Final MVP submission — 19 December | Upcoming |
 | Hackathon finals — 25–27 December | Upcoming |
