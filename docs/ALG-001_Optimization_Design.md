@@ -1,12 +1,12 @@
-# ALG-001 — Local Economic Opportunity Optimization v1.1
+# ALG-001 — Local Economic Opportunity Optimization v1.2
 
 **Project:** Asl wa Zad (Origin and Provision)  
 **Tatweer Hackathon 2026 — Community Track**  
 **Original design:** 5 December 2026 (v1.0)  
-**Documentation revision:** 7 December 2026 (v1.1)  
-**Implementation status:** Working command-line optimizer, historical catalogue validation and normalization; web application and real-world validation pending.
+**Documentation revision:** 15 December 2026 (v1.2)  
+**Implementation status:** Deployed React working core, evidence-aware catalogue, automated CI, fictional simulation and initial external usability testing; live purchasing and producer eligibility remain unconfirmed.
 
-This revision documents the implemented historical evidence pipeline and updated test results. The mathematical objective and search design are unchanged. The contribution is the application of evidence-aware comparative purchasing optimization to the Al Dhafra community, not a claim to have invented branch-and-bound, established actual economic impact, or completed the MVP.
+This revision preserves the historical evidence pipeline and original mathematical objectives while documenting the current deployed working core. The contribution is the application of evidence-aware comparative purchasing optimization to the Al Dhafra community, not a claim to have invented branch-and-bound or established actual economic impact.
 
 ## 1. Evidence preparation and integration
 
@@ -64,11 +64,13 @@ Both plans use identical category, quantity, size, origin and destination requir
 
 For n candidates and Q required units in one category with repetition, at most C(n + Q - 1, Q) complete multisets exist before stock constraints and filtering. For disjoint category groups, multiply the respective counts. Worst-case search is combinatorial; partial states also contribute to runtime. With simple delivery-rule lookup, a leaf costs O(Q \* m), where m is the number of rules, plus bookkeeping. DFS depth is O(Q) plus category transitions. The engine retains at most Q + 1 best fully feasible plans and one conditional plan rather than all complete baskets.
 
-The initial limits are 30 candidates, six total units and 300,000 search nodes by default. Search interruption is disclosed. These are conservative bounds, not an arbitrary-scale performance guarantee. Browser worker and device latency testing remain pending.
+The current limits are 30 candidates, 20 total units, six distinct requirement categories and 300,000 search nodes by default. Search interruption is disclosed. These are conservative bounds, not an arbitrary-scale performance guarantee. Developer-confirmed production acceptance checks are complete; systematic device latency benchmarking remains pending.
 
 See [`optimizer.js`](../src/optimizer.js) and the original [synthetic benchmark results](benchmark-results.txt).
 
-## Technical acceptance tests and observed results
+## 6. Technical acceptance tests and observed results
+
+### Historical baseline — 7 December 2026
 
 | Test suite                             | Passed locally |
 | -------------------------------------- | -------------: |
@@ -95,7 +97,13 @@ One optimizer test compares the search results against an independent exhaustive
 
 The [original test log](test-results.txt) documents the initial 26-test execution. Subsequent local testing confirmed 44 successful tests following catalogue validation and evidence normalization integration.
 
-The results demonstrate technical correctness within the tested scenarios. Continuous integration, browser testing, live purchasing verification and real participant validation remain planned development activities.
+The historical results demonstrate technical correctness within the tested scenarios. The subsequent release has successful CI, deployment and usability evidence; live purchasing verification remains pending.
+
+### Current release — 14–15 December 2026
+
+Application commit [`a219a05`](https://github.com/ahlamsadia86-bit/asl-wa-zad/commit/a219a05101c6a19ff315c33afe11b5ca6da450f3) passed [CI run #16](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions/runs/49235578979): 71 tests passed, zero failures, suite duration 381.459 ms and frontend build 187 ms. Documentation-only CI run #17 also succeeded. The developer confirmed ten interactive production acceptance checks.
+
+The expanded reviewed catalogue contains 26 records, 13 conditional candidates and 13 withheld records. The separate [fictional simulation catalogue](../src/data/simulationCatalogue.js) contains 11 candidates across five categories. The same optimization engine handles both datasets, without promoting fictional evidence into authentic purchasing claims. See [current project validation and demonstration](../README.md#10-community-impact) for anonymized participant findings.
 
 ### Reproduce locally
 
@@ -110,11 +118,11 @@ npm run demo
 node benchmark.js
 ```
 
-Expected automated test summary as of 7 December 2026:
+Expected automated test summary for the current application release:
 
 ```text
-Tests: 44
-Passed: 44
+Tests: 71
+Passed: 71
 Failed: 0
 Skipped: 0
 ```
@@ -122,21 +130,6 @@ Skipped: 0
 Execution times may vary depending on the hardware and runtime environment.
 
 The demonstration and benchmark use synthetic fixtures. Historical catalogue validation and normalization use documented product records without treating unconfirmed purchasing conditions as verified facts.
-
-### Reproduce locally
-
-From the repository root with Node.js and npm installed:
-
-```sh
-npm ci
-node src/data/validateSnapshot.js
-node src/data/normalizeCatalogue.js
-npm test
-npm run demo
-node benchmark.js
-```
-
-The demo and benchmark use synthetic examples only. Historical catalogue checks use researched listing observations, not completed purchases. Keep these evidence types separate.
 
 ## 7. Implementation evidence and remaining work
 
@@ -146,7 +139,7 @@ The demo and benchmark use synthetic examples only. Historical catalogue checks 
 - [Project overview and AI-use disclosure](../README.md)
 - [MIT License](../LICENSE)
 
-Remaining priorities: review and expand actionable authentic offers; verify eligible independent producer attribution and purchasing conditions; build the responsive web interface and evidence explanations; establish CI and deployment; perform end-to-end and participant testing; document potential community impact and maintenance sustainability. No partnership, actual sales, or measured real-world economic impact is claimed.
+Remaining priorities: review actionable authentic offers; verify eligible independent producer attribution and purchasing conditions; conduct further usability testing and assess maintenance sustainability. The responsive web interface, CI, deployment and initial participant testing are complete. No partnership, actual sales, or measured real-world economic impact is claimed.
 
 ## 8. Technical references
 
@@ -161,3 +154,4 @@ Remaining priorities: review and expand actionable authentic offers; verify elig
 | ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1.0     | 5 Dec 2026 | Original mathematical design and initial optimizer implementation                                                                           |
 | 1.1     | 7 Dec 2026 | Documented validation and historical normalization, updated test counts, clarified limitations and reproduction steps; objectives unchanged |
+| 1.2     | 15 Dec 2026 | Updated deployment and validation status, current limits and CI results; preserved historical baseline and mathematical design. |
