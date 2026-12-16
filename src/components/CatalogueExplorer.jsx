@@ -1,4 +1,6 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import BusinessReconnect from "./BusinessReconnect.jsx";
+import { STORAGE_KEY, businessKey, businessDirectory, businessFromSearch, readSaved, toggleSaved } from "../data/reconnect.js";
 import Icon from "./ui/Icon.jsx";
 import catalogue from "../data/catalogue.review.public.json";
 import {
@@ -16,7 +18,7 @@ const categories = [
 ];
 
 const statusLabels = {
-  conditional: "Purchasing conditions require confirmation",
+  conditional: "Confirm availability and final cost",
   excluded: "Historically unavailable",
   quarantined: "Evidence under review",
   comparison_only: "Comparison listing",
@@ -42,7 +44,9 @@ const categoryIcons = {
   Other: "basket",
 };
 
-function ProductCard({ product }) {
+const directory = businessDirectory(catalogue.products);
+
+function ProductCard({ product, saved, onReconnect }) {
   const evidenceDialog = useRef(null);
   const category = getCategory(product);
 
@@ -66,9 +70,10 @@ function ProductCard({ product }) {
           </p>
 
           <p className="discovery-price">{formatPrice(product.priceFils)}</p>
+          <small className="recorded-price-note">Recorded price</small>
 
           {product.cartTested && (
-            <p className="cart-tested-label">Previously cart-tested</p>
+            <p className="cart-tested-label">Cart checked previously</p>
           )}
 
           <p className="discovery-condition">
@@ -93,6 +98,12 @@ function ProductCard({ product }) {
       >
         Product evidence and conditions
       </button>
+
+      {product.reviewStatus === "conditional" && Object.hasOwn(directory, businessKey(product.sellerName)) && (
+        <button type="button" className="evidence-trigger" onClick={() => onReconnect(businessKey(product.sellerName))}>
+          {saved.includes(businessKey(product.sellerName)) ? "Saved business · share / manage" : "Save / share business"}
+        </button>
+      )}
 
       <dialog
         ref={evidenceDialog}
@@ -166,6 +177,31 @@ export default function CatalogueExplorer({ onOpenBasket }) {
   const [category, setCategory] = useState("All");
   const [status, setStatus] = useState("conditional");
   const [budget, setBudget] = useState("");
+  const [businessFilter, setBusinessFilter] = useState(() => businessFromSearch(window.location.search, directory));
+  const [saved, setSaved] = useState(() => { try { return readSaved(localStorage.getItem(STORAGE_KEY), directory); } catch { return []; } });
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [activeBusiness, setActiveBusiness] = useState("");
+  const [storageMessage, setStorageMessage] = useState("");
+  const reconnectDialog = useRef(null);
+
+  useEffect(() => {
+    if (activeBusiness && reconnectDialog.current && !reconnectDialog.current.open) reconnectDialog.current.showModal();
+  }, [activeBusiness]);
+  useEffect(() => {
+    if (businessFromSearch(window.location.search, directory)) document.getElementById("catalogue")?.scrollIntoView();
+  }, []);
+  function openReconnect(key) { setStorageMessage(""); setActiveBusiness(key); }
+  function changeSaved(key) {
+    const next = toggleSaved(saved, key, directory);
+    setSaved(next);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); setStorageMessage(""); }
+    catch { setStorageMessage("Browser storage is unavailable; changes apply to this visit only."); }
+  }
+  function clearBusinessLink() {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("business")) { url.searchParams.delete("business"); window.history.replaceState(null, "", url); }
+    setBusinessFilter("");
+  }
 
   const products = catalogue.products;
   const hasBudget = budget.trim() !== "";
@@ -203,13 +239,16 @@ export default function CatalogueExplorer({ onOpenBasket }) {
 
       const matchesStatus = status === "all" || product.reviewStatus === status;
 
-      return matchesSearch && matchesCategory && matchesStatus;
+      const key = businessKey(product.sellerName);
+      return matchesSearch && matchesCategory && matchesStatus && (!businessFilter || key === businessFilter) && (!savedOnly || saved.includes(key));
     })
     .sort(
       (a, b) => Number(Boolean(b.cartTested)) - Number(Boolean(a.cartTested)),
     );
 
   function resetFilters() {
+    clearBusinessLink();
+    setSavedOnly(false);
     setSearch("");
     setCategory("All");
     setStatus("conditional");
@@ -218,6 +257,12 @@ export default function CatalogueExplorer({ onOpenBasket }) {
 
   return (
     <div className="catalogue-explorer">
+      <div className="final-reconnect-filter">
+        <div><strong>Reconnect after your visit</strong><p className="budget-note">Save businesses on this browser or share a link and QR code from their product cards.</p></div>
+        <button type="button" className="button secondary" aria-pressed={savedOnly} onClick={() => { const next = !savedOnly; resetFilters(); setSavedOnly(next); }}>{savedOnly ? "Show all businesses" : "Saved businesses (" + saved.length + ")"}</button>
+      </div>
+      {businessFilter && <p className="discovery-disclaimer">Showing listings for <strong>{directory[businessFilter]}</strong>. Clear filters to discover other businesses.</p>}
+      {savedOnly && !saved.length && <p role="status" className="budget-note">No saved businesses yet. Show all businesses and choose Save / share business on a product card.</p>}
       <div className="discovery-search">
         <label htmlFor="product-search">What would you like to buy?</label>
 
@@ -273,8 +318,7 @@ export default function CatalogueExplorer({ onOpenBasket }) {
         />
 
         <p id="catalogue-budget-note" className="budget-note">
-          Leave empty to see all prices. Delivery and other charges may be
-          additional.
+          Example: choose Bakery &amp; sweets and enter 50 to see individual products priced AED 50 or less. This is a product price limit, not your whole shopping basket budget. Delivery and other charges are not included. Leave empty to see all prices.
         </p>
 
         {budgetError && (
@@ -283,7 +327,7 @@ export default function CatalogueExplorer({ onOpenBasket }) {
           </p>
         )}
       </div>
-      {(search || category !== "All" || status !== "conditional" || budget) && (
+      {(search || category !== "All" || status !== "conditional" || budget || businessFilter || savedOnly) && (
         <button
           type="button"
           className="button secondary"
@@ -354,7 +398,7 @@ export default function CatalogueExplorer({ onOpenBasket }) {
 
       <div className="discovery-grid">
         {filteredProducts.map((product) => (
-          <ProductCard key={product.productId} product={product} />
+          <ProductCard key={product.productId} product={product} saved={saved} onReconnect={openReconnect} />
         ))}
       </div>
 
@@ -366,6 +410,7 @@ export default function CatalogueExplorer({ onOpenBasket }) {
         </div>
       )}
 
+      <BusinessReconnect dialogRef={reconnectDialog} business={activeBusiness} directory={directory} saved={saved} onToggle={changeSaved} storageMessage={storageMessage} onClose={() => setActiveBusiness("")} />
       <div className="discovery-budget">
         <h2>Shopping for several products?</h2>
 

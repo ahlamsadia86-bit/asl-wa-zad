@@ -1,4 +1,5 @@
 import Icon from "./ui/Icon.jsx";
+import PurchaseConfidence from "./PurchaseConfidence.jsx";
 import catalogue from "../data/catalogue.review.public.json";
 
 const productDetails = Object.fromEntries(
@@ -134,7 +135,7 @@ function PlanCard({
         )}
 
         <p className="plan-caption">
-          {conditional ? "Recorded product subtotal" : "Product subtotal"}
+          {conditional ? "Recorded product subtotal — not the final cost" : "Product subtotal"}
         </p>
 
         <p className="plan-price">{money(plan.subtotalFils)}</p>
@@ -152,7 +153,7 @@ function PlanCard({
             <div className="basket-budget-row">
               <span>
                 {remainingFils >= 0
-                  ? "Remaining before additional charges"
+                  ? "Budget remaining before unconfirmed charges"
                   : "Product budget exceeded by"}
               </span>
 
@@ -198,23 +199,7 @@ function PlanCard({
 
       {conditional && (
         <>
-          <div className="optimizer-warning basket-notice">
-            <Icon name="info" size={21} />
-
-            <div>
-              <strong>Before purchasing</strong>
-
-              <p>
-                Please confirm current prices, stock and delivery or pickup
-                charges with the sellers.
-              </p>
-
-              <p>
-                Final affordability and eligible local-producer support are not
-                confirmed.
-              </p>
-            </div>
-          </div>
+          {!simulation && <PurchaseConfidence key={plan.key} plan={plan} productDetails={productDetails} names={names} />}
 
           <details className="optimizer-diagnostics">
             <summary>What should I check before ordering?</summary>

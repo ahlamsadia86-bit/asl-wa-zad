@@ -10,7 +10,7 @@ const shoppingSteps = [
   },
   {
     number: "02", icon: "wallet", title: "Set your budget",
-    description: "Explore products within your spending preferences.",
+    description: "Explore individual products within your spending preferences.",
   },
   {
     number: "03", icon: "basket", title: "Build your basket",
@@ -40,7 +40,7 @@ export default function Home() {
 
             <p>
               Discover regional food businesses, explore their products and
-              continue supporting them long after your visit.
+              continue supporting them long after your visit. Save or share a business link to reconnect later.
             </p>
 
             <div className="hero-actions">
@@ -134,9 +134,9 @@ export default function Home() {
           </p>
 
           <p>
-            Our aim is to support informed purchasing decisions without
-            overstating community impact.
+            Our aim is to support informed purchasing decisions without overstating community impact.
           </p>
+          <p><strong>Independent student hackathon project.</strong> Asl wa Zad is not affiliated with or endorsed by listed businesses unless explicitly stated. Recorded information may change. Confirm prices, stock, delivery and final purchasing conditions directly with the seller.</p>
         </div>
       </section>
     </>
