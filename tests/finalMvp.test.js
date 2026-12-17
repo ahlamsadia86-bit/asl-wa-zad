@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { businessKey, businessDirectory, businessFromSearch, businessLink, readSaved, toggleSaved, sellerEnquiry } from '../src/data/reconnect.js';
+const catalogue = JSON.parse(readFileSync(new URL('../src/data/catalogue.review.public.json', import.meta.url), 'utf8'));
+const directory = businessDirectory(catalogue.products);
+const keys = Object.keys(directory);
+test('business directory uses conditional records and unique stable keys', () => { assert.ok(keys.length); for (const key of keys) assert.ok(catalogue.products.some(p => p.reviewStatus === 'conditional' && businessKey(p.sellerName) === key)); assert.equal(Object.hasOwn(directory, 'carrefour-uae'), false); });
+test('business deep links round trip and stay on public origin', () => { for (const key of keys) { const url = new URL(businessLink(key, directory)); assert.equal(url.origin, 'https://asl-wa-zad.vercel.app'); assert.equal(url.hash, '#catalogue'); assert.equal(businessFromSearch(url.search, directory), key); } });
+test('unknown and prototype keys are not accepted', () => { for (const key of ['not-a-business', '__proto__', 'constructor', 'https://example.com']) { assert.equal(businessFromSearch('?business='+encodeURIComponent(key), directory), ''); assert.throws(() => businessLink(key, directory)); } });
+test('saved businesses recover from malformed storage', () => { for (const raw of ['invalid', '{}', 'null', '42']) assert.deepEqual(readSaved(raw, directory), []); });
+test('saved businesses remove duplicates and obsolete keys', () => { assert.deepEqual(readSaved(JSON.stringify([keys[0], keys[0], 'unknown', 1]), directory), [keys[0]]); });
+test('save and remove are reversible and unknown keys ignored', () => { const saved = toggleSaved([], keys[0], directory); assert.deepEqual(saved, [keys[0]]); assert.deepEqual(toggleSaved(saved, keys[0], directory), []); assert.deepEqual(toggleSaved(saved, 'unknown', directory), saved); });
+test('every supported business has a local QR asset', () => { for (const key of keys) assert.ok(existsSync(new URL(`../public/business-qr/${key}.svg`, import.meta.url)), key); });
+test('seller enquiry includes quantities, weights and confirmation questions', () => { const message = sellerEnquiry('Example seller', [{name:'Cookie',quantity:2,weight:100}]); assert.match(message, /Cookie × 2 \(100g per pack\)/); for (const field of ['prices','availability','delivery','fees','minimum order','final total']) assert.ok(message.includes(field)); });

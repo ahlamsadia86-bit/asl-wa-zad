@@ -1911,3 +1911,24 @@ summary:focus-visible {
   .feature-grid.shopping-guide-grid { grid-template-columns: minmax(0, 1fr); }
   .shopping-guide-simulation .button { width: 100%; }
 }
+
+/* Final MVP: reconnect and purchasing clarity */
+.final-reconnect-filter { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; border:1px solid var(--border); border-radius:var(--radius); padding:16px; background:var(--white); margin-bottom:16px; }
+.final-reconnect-filter > div { flex:1 1 230px; }
+.final-copy { display:grid; gap:8px; margin:12px 0; min-width:0; }
+.final-copy input,.final-copy textarea { font:inherit; width:100%; max-width:100%; min-width:0; box-sizing:border-box; border:1px solid var(--border); background:var(--white); color:var(--text); padding:10px; border-radius:8px; }
+.final-copy .button { justify-self:start; }
+.final-qr { display:grid; justify-items:center; gap:8px; margin:16px 0; }
+.final-qr img { max-width:100%; height:auto; background:white; }
+.final-confidence { display:block; }
+.final-confidence ul { padding-left:22px; margin:8px 0; }
+.final-enquiry { margin-top:12px; padding-top:12px; border-top:1px solid var(--border); }
+.final-enquiry summary { cursor:pointer; font-weight:600; }
+@media (max-width:480px) { .final-reconnect-filter .button { width:100%; } }
+
+/* Final MVP copy polish */
+.recorded-price-note { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 4px; }
+#evidence .evidence-panel { padding: clamp(24px, 4vw, 40px); }
+#evidence .evidence-panel h2 { margin-bottom: 16px; }
+#evidence .evidence-panel .independence-note { margin-bottom: 0; font-size: 14px; }
+.site-footer small { display: block; max-width: 520px; font-size: 12px; line-height: 1.5; }

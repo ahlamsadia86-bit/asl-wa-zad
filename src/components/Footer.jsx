@@ -18,6 +18,8 @@ export default function Footer() {
           >
             View open-source project
           </a>
+          <p><a href="https://github.com/ahlamsadia86-bit/asl-wa-zad/issues/new?title=Business%20listing%20correction" target="_blank" rel="noopener noreferrer">Correct or remove a listing</a></p>
+          <small>Public GitHub form (sign-in required). Share public listing details only, not personal information.</small>
         </div>
       </div>
     </footer>
