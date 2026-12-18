@@ -1,328 +1,148 @@
-import { useState } from "react";
+import { useLanguage } from "../context/Language.jsx";
+import { useEffect, useRef, useState } from "react";
 import { optimizeBasket } from "../optimizer.js";
 import catalogue from "../data/catalogue.browser.json";
 import { simulationProducts, simulationDeliveryRules, simulationCatalogueVersion } from "../data/simulationCatalogue.js";
+import { basketRequest } from "../data/shoppingView.js";
 import OptimizerResults from "./OptimizerResults.jsx";
-import Icon from "./ui/Icon.jsx";
 
-function toFils(value) {
-  const text = String(value).trim();
+const namesByCategory = {
+  cookie: "Cookies", date_halwa: "Date halwa", date_seed_coffee: "Date seed coffee",
+  dates: "Dates", sidr_honey: "Sidr honey",
+};
+const categoryName = category => namesByCategory[category] ?? category.replaceAll("_", " ");
+const categoriesFrom = products => [...new Set(products.map(product => product.category))].sort();
 
-  if (!/^\d+(\.\d{1,2})?$/.test(text)) {
-    throw new Error("Enter a valid AED amount with up to two decimals.");
-  }
-
-  const [whole, decimal = ""] = text.split(".");
-
-  const fils = Number(whole) * 100 + Number(decimal.padEnd(2, "0"));
-
-  if (!Number.isSafeInteger(fils) || fils > 100000000) {
-    throw new Error("The amount is outside the supported range.");
-  }
-
-  return fils;
+function startingValues(categories, simulation) {
+  return {
+    budget: simulation ? "200" : "",
+    premium: simulation ? "30" : "0",
+    eligibleOnly: false,
+    items: Object.fromEntries(categories.map(category => [category, {
+      quantity: simulation && category === "dates" ? "4" : "0",
+      weight: simulation && category === "dates" ? "200" : "0",
+    }])),
+  };
 }
 
-function readable(value) {
-  return value
-    .replaceAll("_", " ")
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
-}
-
-function OptimizerForm({ mode }) {
+export default function BasketOptimizer({ mode, active }) {
+  const { t } = useLanguage();
   const simulation = mode === "simulation";
-
   const products = simulation ? simulationProducts : catalogue.optimizerInputs;
-
-  const rules = simulation ? simulationDeliveryRules : catalogue.deliveryRules;
-
-  const categories = [
-    ...new Set(products.map((product) => product.category)),
-  ].sort();
-
-  const names = simulation
-    ? Object.fromEntries(simulationProducts.map((product) => [product.productId, product.name]))
-    : Object.fromEntries(
-        catalogue.products.map((product) => [product.productId, product.name]),
-      );
-
-  const defaultCategory = categories.includes("dates")
-    ? "dates"
-    : categories[0];
-
+  const categories = categoriesFrom(products);
+  const names = Object.fromEntries((simulation ? products : catalogue.products).map(p => [p.productId, p.name]));
+  const [values, setValues] = useState(() => startingValues(categories, simulation));
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
-  const [submittedBudgetFils, setSubmittedBudgetFils] = useState(null);
+  const [preferences, setPreferences] = useState(false);
+  const resultsRef = useRef(null);
+  const editRef = useRef(null);
+  const focusRequest = useRef("");
 
-  function handleSubmit(event) {
-    event.preventDefault();
+  useEffect(() => {
+    if (!active || !focusRequest.current) return;
+    const target = focusRequest.current === "results" ? resultsRef.current : editRef.current;
+    focusRequest.current = "";
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start" });
+  }, [result, active]);
 
-    setError("");
+  function update(field, value) {
+    setValues(previous => ({ ...previous, [field]: value }));
     setResult(null);
+    setError("");
+  }
 
+  function updateItem(category, field, value) {
+    setValues(previous => ({
+      ...previous,
+      items: {...previous.items, [category]: {...previous.items[category], [field]: value}},
+    }));
+    setResult(null);
+    setError("");
+  }
+
+  function submit(event) {
+    event.preventDefault();
+    setError("");
     try {
-      const form = new FormData(event.currentTarget);
-
-      const requirements = categories
-        .map((category, index) => ({
-          category,
-          quantity: Number(form.get(`quantity-${index}`)),
-          minimumPackSizeGrams: Number(form.get(`pack-${index}`)),
-        }))
-        .filter((item) => item.quantity > 0);
-
-      if (requirements.length === 0) {
-        throw new Error("Choose at least one product category.");
-      }
-
-      const totalUnits = requirements.reduce(
-        (sum, item) => sum + item.quantity,
-        0,
-      );
-
-      if (totalUnits > 20) {
-        throw new Error("Choose no more than twenty total product units.");
-      }
-
-      const request = {
-        budgetFils: toFils(form.get("budget")),
-
-        maximumLocalPremiumFils: toFils(form.get("premium")),
-
-        requirements,
-
-        fulfilment: {
-          method: String(form.get("method")),
-          destinationZone: String(form.get("destination")).trim(),
-        },
-
-        requireEligibleProducer: form.has("eligibleOnly"),
-      };
-
-      const response = optimizeBasket(request, products, rules, {
-        catalogueVersion: simulation
-          ? simulationCatalogueVersion
-          : catalogue.snapshotId,
+      const request = basketRequest(values, simulation);
+      const outcome = optimizeBasket(request, products, simulation ? simulationDeliveryRules : [], {
+        catalogueVersion: simulation ? simulationCatalogueVersion : catalogue.snapshotId,
       });
-
-      setSubmittedBudgetFils(request.budgetFils);
-      setResult(response);
+      focusRequest.current = "results";
+      setResult({ outcome, request });
     } catch (err) {
+      setResult(null);
       setError(err.message);
     }
   }
 
-  return (
-    <>
-      <form
-        className="optimizer-form"
-        onSubmit={handleSubmit}
-        onChange={() => {
-          setResult(null);
-          setError("");
-        }}
-      >
-        <fieldset>
-          <legend>01 — What do you need?</legend>
+  function edit() {
+    focusRequest.current = "form";
+    setResult(null);
+  }
 
-          <p className="plan-caption">
-            Choose up to 20 items. Leave unwanted items at 0.
-          </p>
-
-          <div className="requirement-list">
-            {categories.map((category, index) => (
-              <div className="requirement-row" key={category}>
-                <strong className="requirement-name">
-                  {readable(category)}
-                </strong>
-
-                <label>
-                  Quantity
-                  <input
-                    type="number"
-                    name={`quantity-${index}`}
-                    min="0"
-                    max="20"
-                    step="1"
-                    required
-                    defaultValue={
-                      simulation && category === defaultCategory ? 4 : 0
-                    }
-                  />
-                </label>
-
-                <label>
-                  Minimum pack weight (g)
-                  <input
-                    type="number"
-                    name={`pack-${index}`}
-                    min="0"
-                    max="1000000"
-                    step="1"
-                    required
-                    defaultValue={simulation && category === defaultCategory ? 200 : 0}
-                  />
-                </label>
-              </div>
-            ))}
+  const activeCategories = categories.filter(category => values.items[category].quantity !== "0");
+  return <div className="basket-workspace">
+    <form className="basket-form" onSubmit={submit} hidden={Boolean(result)} noValidate>
+      <fieldset className="basket-items">
+        <legend ref={editRef} tabIndex={-1}>{t("What do you need?")}</legend>
+        <p className="muted">{t("Choose products and quantities (up to 20 items).")}</p>
+        <div className="item-picker">
+          {categories.map(category => {
+            const item = values.items[category];
+            const selected = item.quantity !== "0";
+            const label = t(categoryName(category));
+            return <div key={category} className={`item-option ${selected ? "selected" : ""}`}>
+              <button className="item-choice" type="button" aria-pressed={selected} onClick={() => updateItem(category, "quantity", selected ? "0" : "1")}>
+                <span>{label}</span><span aria-hidden="true">{selected ? "✓" : "+"}</span>
+              </button>
+              {selected && <label className="quantity-label">{t("Qty")}
+                <input type="text" inputMode="numeric" dir="ltr" required aria-label={t("{name} quantity",{name:label})} value={item.quantity} onChange={e => updateItem(category, "quantity", e.target.value)} onBlur={e => { if (e.target.value === "") updateItem(category, "quantity", "1"); }} />
+              </label>}
+            </div>;
+          })}
+        </div>
+      </fieldset>
+      <div className="basket-settings">
+        <fieldset className="budget-field">
+          <legend>{t("Your budget")}</legend>
+          <label>{t("Total product budget (AED)")}
+            <input type="text" dir="ltr" inputMode="decimal" required placeholder={t("e.g. 150")} value={values.budget} onChange={e => update("budget", e.target.value)} />
+          </label>
+          {simulation && <label>{t("Maximum extra for local options (AED)")}
+            <input type="text" dir="ltr" inputMode="decimal" required value={values.premium} onChange={e => update("premium", e.target.value)} />
+            <small>{t("Within your total budget, not on top of it. Enter 0 to pay no extra.")}</small>
+          </label>}
+        </fieldset>
+        <div className="preferences">
+          <button className="text-button" type="button" aria-expanded={preferences} aria-controls={`${mode}-preferences`} onClick={() => setPreferences(open => !open)}>
+            {t(preferences ? "Hide advanced preferences" : "Show advanced preferences")}
+          </button>
+          <div hidden={!preferences} id={`${mode}-preferences`} className="preferences-body">
+            <fieldset>
+              <legend>{t("Minimum pack sizes")}</legend>
+              {activeCategories.length ? activeCategories.map(category => <label key={category}>{t("Minimum weight for {name} (g)",{name:t(categoryName(category))})}
+                <input type="text" inputMode="numeric" dir="ltr" value={values.items[category].weight} onChange={e => updateItem(category, "weight", e.target.value)} />
+              </label>) : <p className="muted">{t("Choose a product first.")}</p>}
+              <small>{t("0 means any pack size.")}</small>
+            </fieldset>
+            {simulation && <label className="check-label">
+              <input type="checkbox" checked={values.eligibleOnly} onChange={e => update("eligibleOnly", e.target.checked)} />
+              {t("Only include fictional eligible producers")}
+            </label>}
           </div>
-
-          <small>
-            A minimum pack size of zero means no minimum weight requirement.
-          </small>
-        </fieldset>
-
-        <fieldset>
-          <legend>02 — Your budget</legend>
-
-          <label>
-            Maximum total budget (AED)
-            <input
-              type="number"
-              name="budget"
-              min="0"
-              max="1000000"
-              step="0.01"
-              defaultValue={simulation ? "200" : ""}
-              placeholder="Enter your budget"
-              required
-            />
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend>03 — Support local businesses</legend>
-
-          <label>
-            Maximum additional amount (AED)
-            <input
-              type="number"
-              name="premium"
-              min="0"
-              max="1000000"
-              step="0.01"
-              defaultValue={simulation ? "30" : "0"}
-              required
-            />
-          </label>
-
-          <p className="plan-caption">
-            Enter 0 if you prefer the cheapest option. Your total budget will
-            not be exceeded in a confirmed shopping plan.
-          </p>
-
-          <label className="optimizer-checkbox">
-            <input type="checkbox" name="eligibleOnly" />
-            {simulation ? "Only include fictional eligible local producers" : "Only include confirmed independent local producers"}
-          </label>
-          {!simulation && (
-            <small>
-              Independent producer status has not yet been confirmed for our
-              current product listings.
-            </small>
-          )}
-        </fieldset>
-
-        <fieldset>
-          <legend>04 — Fulfilment</legend>
-
-          <div className="fulfilment-grid">
-            <label>
-              Method
-              <select name="method" defaultValue="delivery">
-                <option value="delivery">Delivery</option>
-
-                {!simulation && <option value="pickup">Pickup</option>}
-              </select>
-            </label>
-
-            <label>
-              Destination
-              <input
-                name="destination"
-                defaultValue="Abu Dhabi"
-                maxLength="100"
-                readOnly={simulation}
-                required
-              />
-            </label>
-          </div>
-
-          <p className="plan-caption">
-            Unconfirmed delivery and collection charges remain unknown.
-          </p>
-        </fieldset>
-
-        {error && (
-          <p className="optimizer-warning" role="alert">
-            {error}
-          </p>
-        )}
-
-        <button type="submit" className="button primary button-with-icon">
-          <Icon name="basket" size={21} />
-          Find my basket
-        </button>
-      </form>
-
-      <OptimizerResults
-        result={result}
-        names={names}
-        simulation={simulation}
-        budgetFils={submittedBudgetFils}
-      />
-    </>
-  );
-}
-
-export default function BasketOptimizer({ mode, onModeChange }) {
-  return (
-    <div className="basket-optimizer">
-      <p>
-        Enter your shopping requirements and compare purchasing opportunities
-        using our evidence-aware optimization engine.
-      </p>
-
-      <div className="optimizer-mode">
-        <label htmlFor="optimizer-mode">How would you like to shop?</label>
-
-        <select
-          id="optimizer-mode"
-          value={mode}
-          onChange={(event) => onModeChange(event.target.value)}
-        >
-          <option value="authentic">Shop with real products</option>
-
-          <option value="simulation">Try a local-support simulation</option>
-        </select>
+        </div>
+        {error && <p role="alert" className="warning">{t(error)}</p>}
+        <button type="submit" className="button primary submit-basket">{simulation ? t("Compare plans") : t("Find a basket")}</button>
+        {!simulation && <small>{t("Item prices only. The final amount payable must be confirmed with each seller.")}</small>}
       </div>
-
-      <div className="optimizer-warning">
-        {mode === "authentic" ? (
-          <>
-            <strong>Shopping with real products</strong>
-
-            <p>
-              Find possible combinations using recorded product prices. Current
-              stock, final charges and independent producer eligibility still
-              require confirmation.
-            </p>
-          </>
-        ) : (
-          <>
-            <strong>Simulation mode</strong>
-
-            <p>
-              Explore five categories using fictional products, prices, stock and
-              producer eligibility. This example assumes Abu Dhabi delivery with
-              no delivery fee or minimum order. It does not represent actual
-              offers, purchases or community impact.
-            </p>
-          </>
-        )}
-      </div>
-
-      <OptimizerForm key={mode} mode={mode} />
-    </div>
-  );
+    </form>
+    {result && <section className="basket-results" aria-labelledby={`${mode}-result-title`}>
+      <button type="button" className="text-button" onClick={edit}><span className="directional-arrow" aria-hidden="true">←</span> {t("Edit basket")}</button>
+      <h2 id={`${mode}-result-title`} ref={resultsRef} tabIndex={-1}>{simulation ? t("Your comparison") : t("Your basket")}</h2>
+      <OptimizerResults result={result.outcome} simulation={simulation} names={names} budgetFils={result.request.budgetFils} onEdit={edit} />
+    </section>}
+  </div>;
 }
