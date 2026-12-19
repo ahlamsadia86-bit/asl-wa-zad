@@ -1,3 +1,4 @@
+import "../styles/evidence.css";
 import { useLanguage } from "../context/Language.jsx";
 import { useEffect, useRef, useState } from "react";
 import Header from "../components/Header.jsx";
@@ -8,8 +9,12 @@ import BusinessReconnect from "../components/BusinessReconnect.jsx";
 import catalogue from "../data/catalogue.review.public.json";
 import { STORAGE_KEY, businessDirectory, readSaved, toggleSaved } from "../data/reconnect.js";
 import { shoppingView } from "../data/shoppingView.js";
+import { evidenceCounts, evidenceLabels } from "../data/evidencePresentation.js";
+import { recordedDate } from "../data/productPresentation.js";
+import { localCurrency } from "../data/locale.js";
 
 const products = catalogue.products;
+const counts = evidenceCounts(products);
 const directory = businessDirectory(products);
 const currentView = () => shoppingView(window.location.search, window.location.hash, directory);
 
@@ -150,29 +155,42 @@ export default function Home() {
           <p className="simulation-notice">{t("Practice example only. Compare fictional product prices and local support. Extra purchase costs are excluded. No real offers, sales or measured impact.")}</p>
           <BasketOptimizer mode="simulation" active={view.page === "simulation"} />
         </section>
-        <section hidden={view.page !== "evidence"} className="evidence-panel">
-          <span className="eyebrow">{t("TRANSPARENCY FIRST")}</span>
-          <h1 tabIndex={-1}>{t("Evidence before assumptions.")}</h1>
+        <section hidden={view.page !== "evidence"} className="evidence-panel research-evidence">
+          <h1 tabIndex={-1}>{t("How we checked product listings")}</h1>
           <p>{t("We distinguish documented product information from unconfirmed origin, availability, delivery conditions and producer eligibility.")}</p>
           <p>{t("Our aim is to support informed purchasing decisions without overstating community impact.")}</p>
           <p><strong>{t("Independent student hackathon project.")}</strong> {t("Asl wa Zad is not affiliated with or endorsed by listed businesses unless explicitly stated. Recorded information may change. Confirm prices, stock, delivery and final purchasing conditions directly with the seller.")}</p>
-          <details>
-            <summary>{t("Catalogue research summary")}</summary>
-            <p>{t("26 research records. 14 conditional listings can be browsed, including one without a usable price. 13 conditional priced candidates can be used in basket planning. No producer eligibility or delivery rules are currently confirmed.")}</p>
-            <a href="https://github.com/ahlamsadia86-bit/asl-wa-zad" target="_blank" rel="noopener noreferrer">{t("Review the source evidence in GitHub")}</a>
-          </details>
+          <p>{t("We record the original listing, date checked, price when available and what the source says about origin. We do not treat a seller claim as independent verification.")}</p>
+          <dl className="facts">
+            <dt>{t("Research records")}</dt><dd>{counts.total}</dd>
+            <dt>{t("Listings you can browse")}</dt><dd>{counts.browse}</dd>
+            <dt>{t("Priced listings usable in basket planning")}</dt><dd>{counts.priced}</dd>
+            <dt>{t("Not shown in shopping results")}</dt><dd>{counts.notShown}</dd>
+          </dl>
+          <p>{t("One browsable listing has no usable price. No independent local producer eligibility or final purchase charges are confirmed.")}</p>
+          <p><a href="https://github.com/ahlamsadia86-bit/asl-wa-zad/blob/main/docs/FE-003_Final_Research_Evidence_Register.md" target="_blank" rel="noopener noreferrer">{t("Read the research evidence register")}</a></p>
           <details>
             <summary>{t("All research records")}</summary>
             {locale === "ar" && <p>{t("Source information is in its original language.")}</p>}
             <ul className="research-records">
-              {products.map(product => <li key={product.productId}>
-                <strong lang="en" dir="auto">{product.name}</strong> · <bdi lang="en">{product.sellerName}</bdi> · {t(product.reviewStatus.replaceAll("_", " "))}.{" "}
-                <a href={product.purchaseUrl} target="_blank" rel="noopener noreferrer">{t("Source (new tab)")}</a>
-              </li>)}
+              {products.map(product => {
+                const evidence = evidenceLabels(product);
+                return <li key={product.productId}>
+                  <details>
+                    <summary><bdi lang="en">{product.name}</bdi> · <bdi lang="en">{product.sellerName}</bdi></summary>
+                    <p><strong>{t(evidence.status)}</strong> · <bdi>{product.productId}</bdi></p>
+                    <p>{t("Reviewed on {date}",{date:recordedDate(product.recheckDate,locale) ?? t("Not confirmed")})} · {t("Recorded price")}: {Number.isSafeInteger(product.priceFils) ? localCurrency(product.priceFils,locale) : t("Price not recorded")}</p>
+                    <p>{t(evidence.strength)}. {t(evidence.scope)}. {t(evidence.eligibility)}.</p>
+                    <p><a href={product.purchaseUrl} target="_blank" rel="noopener noreferrer">{t("Original product listing (new tab)")}</a></p>
+                    {product.originClaim?.sourceUrl && <p><a href={product.originClaim.sourceUrl} target="_blank" rel="noopener noreferrer">{t("View original information source (new tab)")}</a></p>}
+                    {product.limitations?.length > 0 && <details><summary>{t("Research notes (original wording)")}</summary><ul lang="en" dir="ltr">{product.limitations.map((note,i) => <li key={i}>{note}</li>)}</ul></details>}
+                  </details>
+                </li>;
+              })}
             </ul>
           </details>
         </section>
-        {view.page !== "evidence" && <p className="evidence-link"><a href="/#evidence">{t("Evidence before assumptions.")}</a> <span>{t("About our listings and how we check them.")}</span></p>}
+        {view.page !== "evidence" && <p className="evidence-link"><a href="/#evidence">{t("About our sources")}</a> <span>{t("About our listings and how we check them.")}</span></p>}
       </main>
       <Footer />
       <BusinessReconnect dialogRef={shareDialog} business={share} directory={directory} onClose={closeShare} />

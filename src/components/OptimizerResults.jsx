@@ -79,12 +79,22 @@ export default function OptimizerResults({ result, names, simulation, budgetFils
     </div>}
     {result.status === "search_incomplete" && <div className="warning"><h3>{t("Try a smaller basket")}</h3><p>{t("The search did not finish, so we cannot confirm an optimal result.")}</p><button type="button" className="button secondary" onClick={onEdit}>{t("Edit my choices")}</button></div>}
     <details className="technical-details">
-      <summary>{t("How this result was calculated")}</summary>
-      <p>{t("Matches use reviewed product prices and purchasing constraints. The real estimate excludes unconfirmed purchasing charges and does not establish a final total.")}</p>
-      {locale === "ar" && <p>{t("Source information is in its original language.")}</p>}
-      <ul lang="en" dir="ltr">{result.limitations.map(item => <li key={item}>{item}</li>)}</ul>
-      <p>{t("Catalogue: {version}. Search completed: {status}.",{version:result.catalogueVersion,status:result.searchComplete ? t("Yes") : t("No")})}</p>
-      <p>{t("Examined {leaves} complete baskets; pruned {pruned} branches.",{leaves:result.diagnostics.leaves,pruned:result.diagnostics.pruned})}</p>
+      <summary>{t("How we found your basket")}</summary>
+      <p>{t("We compare combinations of products using your quantities, pack-size choices and budget.")}</p>
+      <dl className="facts">
+        <dt>{t("Complete basket combinations checked")}</dt><dd>{result.diagnostics.leaves}</dd>
+        <dt>{t("Search paths ruled out early")}</dt><dd>{result.diagnostics.pruned}</dd>
+      </dl>
+      <p>{t("We skip search paths that cannot satisfy the budget or stock constraints.")}</p>
+      <p><strong>{t(result.searchComplete ? "The calculation completed for the selected catalogue and requirements." : "The calculation did not complete. An optimal result cannot be confirmed.")}</strong></p>
+      <p>{t(simulation ? "Simulation uses fictional prices, stock and producer information. It does not represent actual offers or measured impact." : "Real estimates use recorded product prices only. Ask sellers to confirm current prices, availability and the final amount.")}</p>
+      {locale === "ar" && result.limitations.length > 0 && <p>{t("Source information is in its original language.")}</p>}
+      {result.limitations.length > 0 && <ul lang="en" dir="ltr">{result.limitations.map(item => <li key={item}>{item}</li>)}</ul>}
+      <details>
+        <summary>{t("Technical details")}</summary>
+        <p>{t("Method: branch-and-bound search.")}</p>
+        <p>{t("Dataset: {version}",{version:result.catalogueVersion})}</p>
+      </details>
       {result.excluded.length > 0 && <details><summary>{t("Excluded candidates")}</summary><ul>{result.excluded.map(item => <li key={item.productId} lang="en" dir="ltr">{names[item.productId] ?? item.productId} · {item.reasons.map(readable).join(", ")}</li>)}</ul></details>}
     </details>
   </>;

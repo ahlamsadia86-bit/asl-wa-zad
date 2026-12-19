@@ -1,6 +1,7 @@
 import { useLanguage } from "../context/Language.jsx";
 import { localCurrency } from "../data/locale.js";
 import { customerProduct, recordedDate } from "../data/productPresentation.js";
+import { evidenceLabels } from "../data/evidencePresentation.js";
 import { useEffect, useId, useRef, useState } from "react";
 import Icon from "./ui/Icon.jsx";
 import SellerLocation from "./SellerLocation.jsx";
@@ -9,7 +10,7 @@ import { getShoppingCategory } from "../data/budgetAssistant.js";
 import { submittedShoppingResults, visibleCategories, localBusinessHref, savedBusinessKeys } from "../data/shoppingView.js";
 
 const categoryIcons = { Dates: "dates", Honey: "honey", "Bakery & sweets": "sweets", Coffee: "coffee", Other: "basket" };
-const readable = value => String(value ?? "Unknown").replaceAll("_", " ");
+
 const initialFilters = () => ({ search: "", category: "All", budget: "" });
 
 function packSizeText(product, info, locale, t) {
@@ -31,6 +32,7 @@ function ProductDetails({ product, active = true }) {
   const notesRef = useRef(null);
   const titleId = useId();
   const info = customerProduct(product);
+  const evidence = evidenceLabels(product);
 
   useEffect(() => {
     if (!active && dialogRef.current?.open) dialogRef.current.close();
@@ -68,16 +70,17 @@ function ProductDetails({ product, active = true }) {
         <p className="muted">{t("Research notes are provided for transparency.")}</p>
         <dl className="facts">
           <dt>{t("Original listing")}</dt><dd lang="en" dir="auto">{product.name}</dd>
-          <dt>{t("Origin evidence")}</dt><dd>{t(readable(product.originClaim?.strength))}</dd>
-          <dt>{t("Evidence scope")}</dt><dd>{t(readable(product.originClaim?.scope))}</dd>
-          <dt>{t("Producer eligibility")}</dt><dd>{t(readable(product.producerEligibility))}</dd>
-          <dt>{t("Stock quantity")}</dt><dd>{product.stockQuantity ?? t("Unknown")}</dd>
+          <dt>{t("Record ID")}</dt><dd><bdi>{product.productId}</bdi></dd>
+          <dt>{t("Origin information")}</dt><dd>{t(evidence.strength)}</dd>
+          <dt>{t("What the source describes")}</dt><dd>{t(evidence.scope)}</dd>
+          <dt>{t("Independent local producer status")}</dt><dd>{t(evidence.eligibility)}</dd>
+          <dt>{t("Available stock")}</dt><dd>{product.stockQuantity ?? t("Ask seller")}</dd>
           {product.cartTested && <><dt>{t("Previous cart check")}</dt><dd>{t("Observed previously; current stock is unknown.")}</dd></>}
         </dl>
         {product.originClaim?.text && <p lang="en" dir="ltr">{product.originClaim.text}</p>}
         {locale === "ar" && <p>{t("Source information is in its original language.")}</p>}
         {Boolean(product.limitations?.length) && <ul lang="en" dir="ltr">{product.limitations.map((item, i) => <li key={i}>{item}</li>)}</ul>}
-        {product.originClaim?.sourceUrl && <a href={product.originClaim.sourceUrl} target="_blank" rel="noopener noreferrer">{t("Original evidence (new tab)")}</a>}
+        {product.originClaim?.sourceUrl && <a href={product.originClaim.sourceUrl} target="_blank" rel="noopener noreferrer">{t("View original information source (new tab)")}</a>}
       </details>
     </dialog>
   </>;

@@ -12,6 +12,26 @@ A provenance-aware local purchasing and basket optimization platform designed to
 
 [Live Application](https://asl-wa-zad.vercel.app/) | [Watch Milestone 3 Demo](https://youtu.be/lRVEAGjX5L4) | [GitHub Actions](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions) | [Technical Design](docs/ALG-001_Optimization_Design.md)
 
+## Judges — Start Here
+
+- [Working MVP](https://asl-wa-zad.vercel.app/) — test product discovery, seller links, saving a business and basket planning.
+- [Judge's evidence guide](docs/SUB-001_Judges_Evidence_Guide.md) — demo steps and evidence mapped to all five scoring criteria.
+- [Research evidence register](docs/FE-003_Final_Research_Evidence_Register.md) — 26 traceable records with dates, source links, origin claims, research classifications and limitations.
+- [Real-user testing](#participant-validation-and-iterative-development) — earlier four-tester evidence, one focused follow-up, and feedback-driven improvements; not final-version results.
+- [Novelty and differentiation](docs/CA-003_Final_Novelty_and_Differentiation.md) · [Algorithm design](docs/ALG-001_Optimization_Design.md) · [Automated tests](tests/) · [CI history](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions).
+- [Milestone 3 recording](https://youtu.be/lRVEAGjX5L4) — historical demo; final recording and pitch deck will be linked separately when complete.
+
+**Important:** this is an independent prototype. Real shopping estimates recorded product prices only. The fictional simulation demonstrates affordability and potential local support under controlled assumptions; it does not establish actual revenue or independently verified producer eligibility.
+
+### Changes since Milestone 3
+
+- Search-first, English/Arabic shopping interface, direct seller links, saved businesses and shareable business QR links.
+- Merchandise-only budget planning without unconfirmed delivery charges or a final payable quote.
+- Clearer product details, responsive controls, and location links reflecting available evidence.
+- Full-screen optional brand entrance with reduced-motion support.
+- Plain-language basket calculation, research evidence register and judge-readable review guide.
+- Latest UX revision requires regression checks and production validation; the earlier test counts below are historical.
+
 ## Project Status
 
 **Updated: 18 December 2026 (UX revision candidate)**
@@ -21,7 +41,7 @@ A provenance-aware local purchasing and basket optimization platform designed to
 | Responsive React web application | Implemented |
 | Local Basket Optimizer | Implemented |
 | Evidence-aware product catalogue | Implemented |
-| Automated tests | 71/71 passed in historical CI #16; 79/79 passed in the developer-reported Final MVP local run. UX-006 candidate requires a full regression and browser acceptance run. |
+| Automated tests | 71/71 passed in historical CI #16; 79/79 passed in the developer-reported Final MVP local run. Latest UX candidate requires a full regression and browser acceptance run. |
 | Continuous integration | Prior run successful; check latest revision in GitHub Actions. |
 | Production deployment | Final MVP baseline passed 10/10 developer-reported production checks; verify the UX revision separately. |
 | Participant testing | Four external participants; one focused follow-up completed. New UX revision testing pending. |

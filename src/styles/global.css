@@ -1634,3 +1634,101 @@ html[dir="rtl"] .item-option .quantity-label {
     min-height: 44px;
   }
 }
+
+/* UX-014 — Optional full-screen brand entrance; never a loading gate. */
+.az-opening {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .az-opening {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      #255241 0%,
+      #173f32 58%,
+      #12352a 100%
+    );
+    color: #f9edcf;
+    animation: az-opening-exit 1400ms ease-in-out forwards;
+  }
+
+  .az-opening-identity {
+    display: grid;
+    justify-items: center;
+    gap: 1.05rem;
+    text-align: center;
+    animation: az-opening-rise 500ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .az-opening-emblem {
+    display: grid;
+    place-items: center;
+    width: 124px;
+    height: 124px;
+    max-width: 100%;
+    border: 1px solid #dfb66c88;
+    border-radius: 32px;
+    background: #173f32;
+  }
+
+  .az-opening-emblem img {
+    display: block;
+    width: 96px;
+    height: 96px;
+  }
+
+  .az-opening-wordmark {
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
+    line-height: 1.35;
+  }
+
+  .az-opening-wordmark span:first-child {
+    font-size: clamp(1.55rem, 5vw, 2rem);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+  }
+
+  .az-opening-wordmark span:last-child {
+    color: #dfb66c;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  @keyframes az-opening-rise {
+    from {
+      opacity: 0.5;
+      transform: translateY(5px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes az-opening-exit {
+    0%,
+    65% {
+      opacity: 1;
+      visibility: visible;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+/* Show focused navigation immediately, even during the visual introduction. */
+#root:focus-within .az-opening {
+  display: none;
+}
