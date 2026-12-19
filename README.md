@@ -14,12 +14,14 @@ A provenance-aware local purchasing and basket optimization platform designed to
 
 ## Judges — Start Here
 
+**[JUDGES.md — final judging evidence, technical walkthrough and runnable demo](JUDGES.md)**
+
 - [Working MVP](https://asl-wa-zad.vercel.app/) — test product discovery, seller links, saving a business and basket planning.
 - [Judge's evidence guide](docs/SUB-001_Judges_Evidence_Guide.md) — demo steps and evidence mapped to all five scoring criteria.
 - [Research evidence register](docs/FE-003_Final_Research_Evidence_Register.md) — 26 traceable records with dates, source links, origin claims, research classifications and limitations.
-- [Real-user testing](#participant-validation-and-iterative-development) — earlier four-tester evidence, one focused follow-up, and feedback-driven improvements; not final-version results.
+- [Real-user validation](docs/VAL-001_Community_Validation_Evidence.md) — four initial external testers, a business response, three final UT-005 responses, and feedback-driven improvements.
 - [Novelty and differentiation](docs/CA-003_Final_Novelty_and_Differentiation.md) · [Algorithm design](docs/ALG-001_Optimization_Design.md) · [Automated tests](tests/) · [CI history](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions).
-- [Milestone 3 recording](https://youtu.be/lRVEAGjX5L4) — historical demo; final recording and pitch deck will be linked separately when complete.
+- [Milestone 3 recording](https://youtu.be/lRVEAGjX5L4) — historical demo; see [JUDGES.md](JUDGES.md) for the final recording.
 
 **Important:** this is an independent prototype. Real shopping estimates recorded product prices only. The fictional simulation demonstrates affordability and potential local support under controlled assumptions; it does not establish actual revenue or independently verified producer eligibility.
 
@@ -30,21 +32,21 @@ A provenance-aware local purchasing and basket optimization platform designed to
 - Clearer product details, responsive controls, and location links reflecting available evidence.
 - Full-screen optional brand entrance with reduced-motion support.
 - Plain-language basket calculation, research evidence register and judge-readable review guide.
-- Latest UX revision requires regression checks and production validation; the earlier test counts below are historical.
+- Latest verified pre-submission baseline: CI run #25 passed 117 tests and the production deployment succeeded. Three final-simplified-form responses were collected; see validation evidence.
 
 ## Project Status
 
-**Updated: 18 December 2026 (UX revision candidate)**
+**Updated: 19 December 2026 (final submission evidence)**
 
 | Component | Status |
 |---|---|
 | Responsive React web application | Implemented |
 | Local Basket Optimizer | Implemented |
 | Evidence-aware product catalogue | Implemented |
-| Automated tests | 71/71 passed in historical CI #16; 79/79 passed in the developer-reported Final MVP local run. Latest UX candidate requires a full regression and browser acceptance run. |
-| Continuous integration | Prior run successful; check latest revision in GitHub Actions. |
-| Production deployment | Final MVP baseline passed 10/10 developer-reported production checks; verify the UX revision separately. |
-| Participant testing | Four external participants; one focused follow-up completed. New UX revision testing pending. |
+| Automated tests | 117/117 passed in [CI run #25](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions/runs/50457923624) on baseline commit `79cde22`; earlier counts are historical. |
+| Continuous integration | CI run #25 successful; check latest revision in GitHub Actions following any final changes. |
+| Production deployment | Vercel reported success on baseline `79cde22`. Live catalogue, real basket and simulation verified before final presentation changes. |
+| Participant testing | Four initial external respondents, one qualitative business response, three final UT-005 respondents (two returning, one first-time). |
 | Milestone 3 | Passed (Community Track; dashboard result confirmed by developer) |
 | Developer demonstration | [Watch the narrated working-core demo](https://youtu.be/lRVEAGjX5L4) |
 
@@ -210,6 +212,8 @@ No paid API, database credentials or payment integration is required to run the 
 
 ## 8. Automated Testing and Technical Validation
 
+The latest verified pre-submission baseline, [commit 79cde22](https://github.com/ahlamsadia86-bit/asl-wa-zad/commit/79cde22ddcd61447c5ce3f7b7e3c9f5a5933e5f5), passed **117 automated tests, 0 failures, catalogue validation and the Vite production build** in [CI run #25](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions/runs/50457923624). Vercel reported success for that commit. The following earlier records are historical, not tests of later changes.
+
 Technical verification at application commit [`a219a05`](https://github.com/ahlamsadia86-bit/asl-wa-zad/commit/a219a05101c6a19ff315c33afe11b5ca6da450f3) confirmed successful GitHub CI and Vercel deployment. Local regression checks and 10/10 interactive production acceptance checks were confirmed by the developer.
 
 | Metric | GitHub CI (run #16) |
@@ -248,7 +252,7 @@ Passing automated tests establishes correctness within the tested scenarios, not
 
 ### Prerequisites
 
-- Node.js 22 or newer.
+- Node.js 24 recommended (verified CI environment).
 - npm.
 - Git.
 
@@ -338,13 +342,19 @@ The updated application passed 71 automated tests and ten developer-confirmed pr
 
 ### Focused follow-up validation
 
-One returning participant reported completing all follow-up tasks independently, including locating and using the expanded simulation. They rated ease of use 4/5, unchanged from their initial rating, and reported easier navigation, clearer buttons and instructions, and understandable comparison results. Their initial simulation task had required assistance. This is encouraging self-reported evidence from one returning participant, not a controlled measurement of first-time usability. A second follow-up response is pending.
+One returning participant reported completing all follow-up tasks independently, including locating and using the expanded simulation. They rated ease of use 4/5, unchanged from their initial rating, and reported easier navigation, clearer buttons and instructions, and understandable comparison results. Their initial simulation task had required assistance. This is encouraging self-reported evidence from one returning participant, not a controlled measurement of first-time usability. This focused follow-up is kept separate from the final UT-005 round.
+
+### Final production user validation (UT-005)
+
+Three consenting adults submitted the simplified test on 19 December (two returning, one first-time). All three independently reported finding products, reopening a saved business and generating a basket. Fourteen of 18 task responses were independent, three needed help, one was not tried. Mean ease was 4.33/5 and basket usefulness 4.67/5; three reported discovering a new business. All three incorrectly considered the real basket amount a final payable total, identifying an important remaining clarity problem. This motivates stronger estimate labels and notices; no post-correction user retest is claimed.
+
+See the [consolidated evidence](docs/VAL-001_Community_Validation_Evidence.md), [anonymous aggregates](docs/evidence/VAL-001_Anonymized_Aggregates.csv) and [test protocol](docs/UT-005_Simplified_Usability_Test_Protocol.md). The four initial and three final responses are not seven unique participants. The business feedback is usability input, not a confirmed partnership.
 
 ### Working-core demonstration
 
 [Watch the narrated Milestone 3 demonstration](https://youtu.be/lRVEAGjX5L4). The developer recorded the working application, including authentic and fictional scenarios and the technical and participant-validation evidence available at recording time. The written results above include the subsequently received fourth initial response and first follow-up response.
 
-These preliminary findings are based on a small, nonrepresentative sample. Potential local spending must not be interpreted as actual producer revenue. No confirmed partnership, completed purchase or measured economic uplift is claimed. The final UX revision addresses navigation and information-density concerns. Its usability has not yet been established by the earlier tests.
+These preliminary findings are based on a small, nonrepresentative sample. Potential local spending must not be interpreted as actual producer revenue. No confirmed partnership, completed purchase or measured economic uplift is claimed. The final UX revision addresses navigation and information-density concerns. Final-round self-reports provide limited evidence of usability and remaining comprehension issues.
 
 ## 11. Sustainability
 
@@ -382,13 +392,13 @@ A no-match result applies only to the reviewed catalogue and selected purchasing
 | Technical design and initial optimizer | Completed |
 | Responsive application development | Implemented |
 | Expanded evidence-aware catalogue | Implemented |
-| Deployment and automated technical verification | Completed (71 tests) |
+| Deployment and automated technical verification | Baseline verified (117 tests; CI #25) |
 | Initial participant testing | Completed (four external testers) |
 | Feedback-driven interface improvements | Implemented and deployed |
-| Focused usability retesting | One independent follow-up reported; second pending |
+| Focused usability retesting | One historical independent follow-up reported; final UT-005 separate |
 | Developer working-core demonstration | Recorded and linked |
 | Working core milestone — 15 December | Passed (Community Track) |
-| Focused final UX revision | Candidate; verify on preview and collect new feedback |
+| Focused final UX revision | Three final-round responses collected; verify any later presentation changes separately |
 | Final MVP submission — 19 December | Upcoming |
 | Hackathon finals — 25–27 December | Upcoming |
 
