@@ -7,7 +7,7 @@
 ## Start here
 
 - **[Working MVP — open live website](https://asl-wa-zad.vercel.app/)**
-- **Final demo video:** Add the verified final recording link here before submission.
+- - **[Final MVP demonstration video](https://youtu.be/ISkTOuvU-wg)**
 - [Milestone 3 recording (historical)](https://youtu.be/lRVEAGjX5L4)
 - [README: problem, solution and installation](README.md)
 - [Community validation results](docs/VAL-001_Community_Validation_Evidence.md) · [Research register](docs/FE-003_Final_Research_Evidence_Register.md) · [Novelty analysis](docs/CA-003_Final_Novelty_and_Differentiation.md)
@@ -79,7 +79,7 @@ npm run dev
 
 `npm run dev` generates the browser catalogue before Vite starts. Open the local URL printed by Vite. `npm run demo` runs the CLI fictional optimization demonstration. To serve the production build, use `npm run preview` after building.
 
-**Verified pre-submission baseline:** [79cde22](https://github.com/ahlamsadia86-bit/asl-wa-zad/commit/79cde22ddcd61447c5ce3f7b7e3c9f5a5933e5f5), [CI run #25](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions/runs/50457923624) — 117 tests passed, zero failed; historical catalogue validation, normalization and Vite build passed. Vercel status was successful. Check [latest CI on main](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions) for any subsequent presentation/documentation changes.
+**Latest verified application revision:** `b806f75` — [CI run #26](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions/runs/50493793918) passed 117 automated tests with zero failures, catalogue validation and the production build. Vercel deployment succeeded. Final manual testing verified product discovery, seller reconnection, QR presentation, basket planning, simulation and Arabic navigation.
 
 ## 5. Novelty and what is real
 
@@ -108,6 +108,14 @@ All three misunderstood the displayed item estimate as the final payable amount.
 | Novelty (15) | [CA-003](docs/CA-003_Final_Novelty_and_Differentiation.md), [algorithm design](docs/ALG-001_Optimization_Design.md) |
 | Feasibility and impact (15) | [Sustainability](README.md#11-sustainability), [limitations](README.md#12-current-limitations) |
 | Partnership bonus | **Not claimed.** Business feedback and outreach do not constitute proven collaboration. |
+
+### Feasibility and sustainability
+
+The pilot is maintained by the solo developer and requires no paid API or database. Hosting and optional domain costs depend on the selected plan.
+
+A proposed maintenance allowance of 2–4 hours per month covers periodic revalidation of the 14 browsable listings and seller correction requests. This is a planning estimate, not a measured workload.
+
+The intended beneficiaries are Al Dhafra food businesses, visitors and residents. Future impact evaluation would measure seller rediscovery, repeat engagement and confirmed purchasing referrals. Actual economic uplift has not yet been measured.
 
 ## 8. Limitations and AI-use disclosure
 
