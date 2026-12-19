@@ -7,7 +7,7 @@
 ## Start here
 
 - **[Working MVP — open live website](https://asl-wa-zad.vercel.app/)**
-- - **[Final MVP demonstration video](https://youtu.be/ISkTOuvU-wg)**
+-  **[Final MVP demonstration video](https://youtu.be/ISkTOuvU-wg)**
 - [Milestone 3 recording (historical)](https://youtu.be/lRVEAGjX5L4)
 - [README: problem, solution and installation](README.md)
 - [Community validation results](docs/VAL-001_Community_Validation_Evidence.md) · [Research register](docs/FE-003_Final_Research_Evidence_Register.md) · [Novelty analysis](docs/CA-003_Final_Novelty_and_Differentiation.md)
