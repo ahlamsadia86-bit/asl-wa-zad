@@ -94,7 +94,7 @@ The contribution is the workflow that combines source-linked regional discovery,
 
 ## 6. Real-user evidence and iteration
 
-[Detailed results and traceability](docs/VAL-001_Community_Validation_Evidence.md): four external initial testers , feedback from one regional business, and three final simplified testing responses (two returning, one first-time). The three final respondents independently reported product discovery, saved-business reopening and basket generation. Mean ease was 4.33/5 and basket usefulness 4.67/5 (n=3). All three discovered a business; two would use the website again and one said maybe.
+[Detailed results and traceability](docs/VAL-001_Community_Validation_Evidence.md): Four external initial testers , feedback from one regional business, and three final simplified testing responses (two returning, one first-time). The three final respondents independently reported product discovery, saved-business reopening and basket generation. Mean ease was 4.33/5 and basket usefulness 4.67/5 (n=3). All three discovered a business; two would use the website again and one said maybe.
 
 All three misunderstood the displayed item estimate as the final payable amount. Stronger estimate labelling and uncertainty presentation are the resulting proposed presentation correction; no post-correction participant results are claimed. The samples are small, self-reported and not a controlled before/after comparison.
 
