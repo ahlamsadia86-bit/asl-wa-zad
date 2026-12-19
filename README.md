@@ -12,19 +12,40 @@ A provenance-aware local purchasing and basket optimization platform designed to
 
 [Live Application](https://asl-wa-zad.vercel.app/) | [Watch Milestone 3 Demo](https://youtu.be/lRVEAGjX5L4) | [GitHub Actions](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions) | [Technical Design](docs/ALG-001_Optimization_Design.md)
 
+## Judges — Start Here
+
+- [Working MVP](https://asl-wa-zad.vercel.app/) — test product discovery, seller links, saving a business and basket planning.
+- [Judge's evidence guide](docs/SUB-001_Judges_Evidence_Guide.md) — demo steps and evidence mapped to all five scoring criteria.
+- [Research evidence register](docs/FE-003_Final_Research_Evidence_Register.md) — 26 traceable records with dates, source links, origin claims, research classifications and limitations.
+- [Real-user testing](#participant-validation-and-iterative-development) — earlier four-tester evidence, one focused follow-up, and feedback-driven improvements; not final-version results.
+- [Novelty and differentiation](docs/CA-003_Final_Novelty_and_Differentiation.md) · [Algorithm design](docs/ALG-001_Optimization_Design.md) · [Automated tests](tests/) · [CI history](https://github.com/ahlamsadia86-bit/asl-wa-zad/actions).
+- [Milestone 3 recording](https://youtu.be/lRVEAGjX5L4) — historical demo; final recording and pitch deck will be linked separately when complete.
+
+**Important:** this is an independent prototype. Real shopping estimates recorded product prices only. The fictional simulation demonstrates affordability and potential local support under controlled assumptions; it does not establish actual revenue or independently verified producer eligibility.
+
+### Changes since Milestone 3
+
+- Search-first, English/Arabic shopping interface, direct seller links, saved businesses and shareable business QR links.
+- Merchandise-only budget planning without unconfirmed delivery charges or a final payable quote.
+- Clearer product details, responsive controls, and location links reflecting available evidence.
+- Full-screen optional brand entrance with reduced-motion support.
+- Plain-language basket calculation, research evidence register and judge-readable review guide.
+- Latest UX revision requires regression checks and production validation; the earlier test counts below are historical.
+
 ## Project Status
 
-**Updated: 19 December 2026 (Final MVP candidate)**
+**Updated: 18 December 2026 (UX revision candidate)**
 
 | Component | Status |
 |---|---|
 | Responsive React web application | Implemented |
 | Local Basket Optimizer | Implemented |
 | Evidence-aware product catalogue | Implemented |
-| Automated tests | 117/117 passed in the local UX-015 regression run; production build passed in 290 ms. Latest CI verification pending. |
-| Continuous integration | Successful |
-| Production deployment | Available on Vercel; 10/10 developer-confirmed acceptance checks |
-| Participant testing | Four external participants; one successful focused follow-up reported |
+| Automated tests | 71/71 passed in historical CI #16; 79/79 passed in the developer-reported Final MVP local run. Latest UX candidate requires a full regression and browser acceptance run. |
+| Continuous integration | Prior run successful; check latest revision in GitHub Actions. |
+| Production deployment | Final MVP baseline passed 10/10 developer-reported production checks; verify the UX revision separately. |
+| Participant testing | Four external participants; one focused follow-up completed. New UX revision testing pending. |
+| Milestone 3 | Passed (Community Track; dashboard result confirmed by developer) |
 | Developer demonstration | [Watch the narrated working-core demo](https://youtu.be/lRVEAGjX5L4) |
 
 ## 1. The Problem
@@ -47,11 +68,15 @@ The platform distinguishes between recorded product information, seller-declared
 
 ## 3. Key Features
 
-### Guided Shopping Journey
+### Shopping and reconnecting
 
-- Four-step homepage guide: discover, set your budget, build your basket, and check purchasing conditions with the seller.
-- Consistent React SVG category illustrations and simplified navigation.
-- Direct entry to the fictional local-support simulation, with authentic shopping shortcuts returning to authentic mode.
+- English and Arabic shopping controls with persistent language selection, right-to-left layout, Arabic/Persian numeral input and common Arabic category and place searches. Original source names and evidence are retained. See [UX-006 accessibility and localization notes](docs/UX-006_UAE_Quality_and_Localization.md).
+
+- Direct business links, including the established QR destinations, now open the selected business first.
+- Search and apply a meaningful product, category or price filter before any product listings are displayed. Open the original seller listing or the business page, where saving and sharing are available once per business.
+- Plan a real basket using products, quantities and an item budget. Optional pack-size preferences are available on demand. The real planner estimates merchandise prices alone; it does not collect destinations, offer delivery/pickup options or estimate a final payable total.
+- Real shopping and the labelled fictional simulation have separate views and independent in-session form state.
+- Recorded prices, seller confirmation and detailed research remain visible at the relevant steps. The real planner does not offer a confirmed-independent-producer-only filter while no eligible producers are confirmed.
 
 ### Regional Business Discovery
 
@@ -89,7 +114,7 @@ Two optimization objectives are supported:
 
 Explore baskets using researched product records.
 
-The application explicitly identifies conditional results when stock, delivery fees, minimum-order requirements or other purchasing conditions remain unresolved.
+Real merchandise estimates are always conditional until current prices, stock and the final payable amount are confirmed by sellers. The underlying full-cost solver still distinguishes unresolved purchasing conditions.
 
 ### Local-Support Simulation
 
@@ -123,8 +148,9 @@ The expanded research catalogue contains 26 product records.
 | Classification | Records |
 |---|---:|
 | Total research records | 26 |
-| Conditional browser candidates | 13 |
-| Withheld records | 13 |
+| Conditional listings available to browse | 14 (one without a usable price) |
+| Priced conditional basket candidates | 13 |
+| Records withheld from basket planning | 13 |
 | Confirmed optimizer inputs | 0 |
 | Confirmed eligible independent producers | 0 |
 | Known delivery rules | 0 |
@@ -162,6 +188,8 @@ Research Catalogue and Source Evidence
 ```
 
 The optimization engine operates independently of the presentation layer, enabling reproducible testing and future integration with additional data sources.
+
+The UI uses five task-oriented routes plus a business view and evidence view. The existing URL format `/?business=<key>#catalogue` is preserved. Header, catalogue, basket, results and share components have separate responsibilities. The pure `shoppingView.js` adapter handles URL resolution, catalogue filtering, display formatting and shopping form normalization. Shared responsive styles live in `src/styles/global.css`. Catalogue normalization is unchanged. The optimizer now supports an explicit merchandise-only estimation scope that cannot include fulfilment or produce a confirmed purchase total. The existing full-cost mode and fictional scenarios are preserved.
 
 ## 7. Technology Stack
 
@@ -316,7 +344,7 @@ One returning participant reported completing all follow-up tasks independently,
 
 [Watch the narrated Milestone 3 demonstration](https://youtu.be/lRVEAGjX5L4). The developer recorded the working application, including authentic and fictional scenarios and the technical and participant-validation evidence available at recording time. The written results above include the subsequently received fourth initial response and first follow-up response.
 
-These preliminary findings are based on a small, nonrepresentative sample. Potential local spending must not be interpreted as actual producer revenue. No confirmed partnership, completed purchase or measured economic uplift is claimed.
+These preliminary findings are based on a small, nonrepresentative sample. Potential local spending must not be interpreted as actual producer revenue. No confirmed partnership, completed purchase or measured economic uplift is claimed. The final UX revision addresses navigation and information-density concerns. Its usability has not yet been established by the earlier tests.
 
 ## 11. Sustainability
 
@@ -359,7 +387,8 @@ A no-match result applies only to the reviewed catalogue and selected purchasing
 | Feedback-driven interface improvements | Implemented and deployed |
 | Focused usability retesting | One independent follow-up reported; second pending |
 | Developer working-core demonstration | Recorded and linked |
-| Working core milestone — 15 December | In preparation |
+| Working core milestone — 15 December | Passed (Community Track) |
+| Focused final UX revision | Candidate; verify on preview and collect new feedback |
 | Final MVP submission — 19 December | Upcoming |
 | Hackathon finals — 25–27 December | Upcoming |
 

@@ -57,11 +57,17 @@ export function validateRequest(r) {
     q += v.quantity;
   }
   requireThat(q <= 20, "Please choose no more than 20 items per basket");
-  requireThat(
-    ident(r.fulfilment?.destinationZone) &&
-      ["delivery", "pickup"].includes(r.fulfilment?.method),
-    "Invalid fulfilment",
-  );
+  requireThat(r.pricingScope === undefined || r.pricingScope === "merchandise",
+    "Invalid pricing scope");
+  if (r.pricingScope === "merchandise") {
+    requireThat(r.fulfilment === undefined, "Merchandise-only estimates cannot include fulfilment");
+  } else {
+    requireThat(
+      ident(r.fulfilment?.destinationZone) &&
+        ["delivery", "pickup"].includes(r.fulfilment?.method),
+      "Invalid fulfilment",
+    );
+  }
   const o = r.originRequirement;
   if (o) {
     requireThat(
@@ -300,6 +306,24 @@ export function calculateCost(lines, rules, fulfilment) {
     sellerCosts,
   };
 }
+// Estimates never invent a destination, delivery rule or final payable total.
+function calculateMerchandiseEstimate(lines) {
+  const totals = new Map();
+  let subtotalFils = 0;
+  for (const line of lines) {
+    const price = line.priceFils * line.quantity;
+    subtotalFils += price;
+    totals.set(line.sellerId, (totals.get(line.sellerId) ?? 0) + price);
+  }
+  return {
+    subtotalFils, knownDeliveryFils: null, totalFils: null,
+    lowerBoundFils: subtotalFils, invalid: false,
+    uncertainties: ["purchase_total_not_estimated"],
+    sellerCosts: [...totals].map(([sellerId, subtotal]) => ({
+      sellerId, subtotalFils: subtotal, deliveryFils: null,
+    })),
+  };
+}
 const costOrder = (a, b) => a.totalFils - b.totalFils || cmpStr(a.key, b.key);
 const localOrder = (a, b) =>
   b.eligibleLocalUnits - a.eligibleLocalUnits || costOrder(a, b);
@@ -334,7 +358,9 @@ export function optimizeBasket(
   const rejected = { budget: 0, minimumOrder: 0 };
   function evaluate() {
     leaves++;
-    const cost = calculateCost(lines, rules, request.fulfilment);
+    const cost = request.pricingScope === "merchandise"
+      ? calculateMerchandiseEstimate(lines)
+      : calculateCost(lines, rules, request.fulfilment);
     if (cost.invalid) {
       rejected.minimumOrder++;
       return;
@@ -484,6 +510,7 @@ export function optimizeBasket(
         ? "conditional"
         : "no_match";
   const limitations = [];
+  if (request.pricingScope === "merchandise") limitations.push("Recorded product prices only. The final payable total has not been estimated.");
   if (!searchComplete)
     limitations.push(
       "Search limit reached; no global optimum or no-match guarantee.",

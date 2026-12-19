@@ -1,416 +1,101 @@
-import Icon from "./ui/Icon.jsx";
+import { useLanguage } from "../context/Language.jsx";
 import PurchaseConfidence from "./PurchaseConfidence.jsx";
+import Icon from "./ui/Icon.jsx";
 import catalogue from "../data/catalogue.review.public.json";
+import { localCurrency } from "../data/locale.js";
 
-const productDetails = Object.fromEntries(
-  catalogue.products.map((product) => [product.productId, product]),
-);
-function money(fils) {
-  return fils === null || fils === undefined
-    ? "Unknown"
-    : `AED ${(fils / 100).toFixed(2)}`;
-}
+const detailsById = Object.fromEntries(catalogue.products.map(product => [product.productId, product]));
+const readable = value => String(value).replaceAll("_", " ").replaceAll(":", " — ");
 
-function readable(value) {
-  return value.replaceAll("_", " ").replaceAll(":", " — ");
-}
-
-function explainCondition(value, names = {}) {
-  const [id, ...parts] = String(value).split(":");
-
-  const reason = parts.join(":");
-
-  const subject = names[id] ?? productDetails[id]?.name ?? id;
-
-  const messages = {
-    delivery_rule_unconfirmed:
-      "Confirm delivery or pickup arrangements and charges",
-
-    delivery_fee_unknown: "Confirm the delivery charge",
-
-    minimum_order_unknown: "Check whether a minimum order is required",
-
-    evidence_needs_recheck: "Check the latest product information",
-
-    stock_unconfirmed: "Confirm current availability",
-
-    pack_size_unknown: "Confirm the product weight",
-
-    origin_unconfirmed: "Confirm where the product comes from",
-
-    producer_eligibility_unconfirmed:
-      "Independent producer status is not confirmed",
-  };
-
-  if (!reason) {
-    return readable(value);
-  }
-
-  return `${subject} — ${messages[reason] ?? readable(reason)}`;
-}
-
-function PlanCard({
-  title,
-  plan,
-  names,
-  simulation,
-  budgetFils,
-  conditional = false,
-}) {
+function PlanCard({ title, plan, names, simulation, budgetFils, conditional }) {
+  const { t, locale } = useLanguage();
+  const money = value => value == null ? t("Not confirmed") : localCurrency(value,locale);
   if (!plan) return null;
-
-  const hasBudget = Number.isSafeInteger(budgetFils) && budgetFils >= 0;
-
-  const remainingFils = budgetFils - plan.subtotalFils;
-
-  const budgetPercentage =
-    hasBudget && budgetFils > 0
-      ? Math.min(100, (plan.subtotalFils / budgetFils) * 100)
-      : 0;
-
-  const unknownCharges = plan.sellerCosts.some(
-    (seller) => seller.deliveryFils === null,
-  );
-
-  return (
-    <article className="optimizer-plan">
-      <h3 className="basket-result-heading">
-        <Icon name="basket" size={23} />
-        {title}
-      </h3>
-
-      <p className="plan-caption">
-        {conditional
-          ? "Confirmation needed before purchasing."
-          : "Calculated basket total"}
-      </p>
-
-      <ul className="plan-lines">
-        {plan.lines.map((line) => {
-          const product = productDetails[line.productId];
-
-          return (
-            <li key={line.productId}>
-              <span>
-                <strong>
-                  {names[line.productId] ?? product?.name ?? line.productId}
-                  {" × "}
-                  {line.quantity}
-                </strong>
-
-                {!simulation && product && (
-                  <small className="basket-seller">
-                    {product.sellerName}
-                    {product.packSizeGrams
-                      ? ` · ${product.packSizeGrams}g`
-                      : ""}
-                  </small>
-                )}
-
-                {!simulation && line.purchaseUrl && (
-                  <a
-                    className="plan-source-link"
-                    href={line.purchaseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View seller listing
-                    <Icon name="external" size={15} />
-                  </a>
-                )}
-              </span>
-
-              <strong>{money(line.priceFils * line.quantity)}</strong>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="basket-budget-summary">
-        {hasBudget && (
-          <div className="basket-budget-row">
-            <span>Your total budget</span>
-            <strong>{money(budgetFils)}</strong>
+  const minimum = conditional ? plan.subtotalFils : plan.totalFils;
+  const remaining = budgetFils - minimum;
+  return <article className="plan-card">
+    {title && <h3>{title}</h3>}
+    <div className="budget-line"><span>{t("Product budget")}</span><strong>{money(budgetFils)}</strong></div>
+    <ul className="plan-lines">
+      {plan.lines.map(line => {
+        const product = detailsById[line.productId];
+        return <li key={line.productId}>
+          <div>
+            <strong><bdi lang="en">{names[line.productId] ?? product?.name ?? line.productId}</bdi> × {line.quantity}</strong>
+            {!simulation && product && <small><bdi lang="en">{product.sellerName}</bdi>{product.packSizeGrams ? ` · ${product.packSizeGrams} ${locale === "ar" ? "غ" : "g"}` : ""}</small>}
+            {!simulation && line.purchaseUrl && <a href={line.purchaseUrl} target="_blank" rel="noopener noreferrer" aria-label={t("View seller listing for {name} (new tab)",{name:product?.name ?? names[line.productId]})}>{t("View seller listing")} <Icon name="external" size={14} /></a>}
           </div>
-        )}
-
-        <p className="plan-caption">
-          {conditional ? "Recorded product subtotal — not the final cost" : "Product subtotal"}
-        </p>
-
-        <p className="plan-price">{money(plan.subtotalFils)}</p>
-
-        {hasBudget && (
-          <>
-            <div className="basket-budget-track" aria-hidden="true">
-              <div
-                style={{
-                  width: `${budgetPercentage}%`,
-                }}
-              />
-            </div>
-
-            <div className="basket-budget-row">
-              <span>
-                {remainingFils >= 0
-                  ? "Budget remaining before unconfirmed charges"
-                  : "Product budget exceeded by"}
-              </span>
-
-              <strong>{money(Math.abs(remainingFils))}</strong>
-            </div>
-          </>
-        )}
-      </div>
-
-      <dl className="product-facts">
-        <dt>Delivery or pickup charges</dt>
-
-        <dd>
-          {unknownCharges
-            ? plan.knownDeliveryFils > 0
-              ? `${money(plan.knownDeliveryFils)} + unconfirmed charges`
-              : "Not confirmed"
-            : money(plan.knownDeliveryFils)}
-        </dd>
-
-        {conditional && plan.lowerBoundFils !== plan.subtotalFils && (
-          <>
-            <dt>Minimum recorded cost</dt>
-            <dd>{money(plan.lowerBoundFils)}</dd>
-          </>
-        )}
-
-        <dt>Final purchasing cost</dt>
-        <dd>{conditional ? "Not confirmed" : money(plan.totalFils)}</dd>
-
-        {!conditional && (
-          <>
-            <dt>Items supporting eligible local producers</dt>
-            <dd>
-              {plan.eligibleLocalUnits} of {plan.requiredUnits}
-            </dd>
-
-            <dt>Local purchasing share</dt>
-            <dd>{plan.eligibleCoveragePercent.toFixed(1)}%</dd>
-          </>
-        )}
-      </dl>
-
-      {conditional && (
-        <>
-          {!simulation && <PurchaseConfidence key={plan.key} plan={plan} productDetails={productDetails} names={names} />}
-
-          <details className="optimizer-diagnostics">
-            <summary>What should I check before ordering?</summary>
-            <p>Minimum recorded cost: {money(plan.lowerBoundFils)}</p>
-
-            <ul>
-              {plan.uncertainties.map((item) => (
-                <li key={item}>{explainCondition(item, names)}</li>
-              ))}
-            </ul>
-
-            <p>Unknown charges are not assumed to be free.</p>
-          </details>
-        </>
-      )}
-
-      {simulation && (
-        <small>
-          Illustrative products, prices and eligibility assumptions only.
-        </small>
-      )}
-    </article>
-  );
+          <strong>{money(line.priceFils * line.quantity)}</strong>
+        </li>;
+      })}
+    </ul>
+    <div className="cost-summary">
+      <div className="budget-line"><strong>{conditional ? t("Recorded item subtotal") : t("Item subtotal")}</strong><strong className="sum-amount">{money(plan.subtotalFils)}</strong></div>
+      {conditional ? <>
+        <p className="cost-warning">{t("Product-price estimate only. Current prices, availability and final payable amount are not confirmed.")}</p>
+        <p>{remaining >= 0 ? t("{amount} remaining in product budget",{amount:money(remaining)}) : t("{amount} above your product budget",{amount:money(-remaining)})}.</p>
+      </> : <>
+        <div className="budget-line"><strong>{simulation ? t("Product cost (fictional)") : t("Calculated total")}</strong><strong>{money(plan.totalFils)}</strong></div>
+        <div className="budget-line"><span>{t("Product budget remaining")}</span><strong>{money(remaining)}</strong></div>
+        <div className="budget-line"><span>{simulation ? t("Items from fictional eligible producers") : t("Items from eligible producers")}</span><strong>{t("{count} of {total}",{count:plan.eligibleLocalUnits,total:plan.requiredUnits})}</strong></div>
+        <div className="budget-line"><span>{t("Local purchasing share")}</span><strong>{plan.eligibleCoveragePercent.toFixed(1)}%</strong></div>
+      </>}
+    </div>
+    {conditional && !simulation && <p className="muted">{t("Local producer eligibility is not confirmed for these listings.")}</p>}
+    {conditional && !simulation && <PurchaseConfidence plan={plan} productDetails={detailsById} names={names} />}
+    {conditional && <details className="technical-details">
+      <summary>{t("Purchasing details to verify")}</summary>
+      <p>{t("Recorded product cost: {amount}.",{amount:money(plan.lowerBoundFils)})}</p>
+      <ul>{plan.uncertainties.map(item => {
+        const [id, ...reason] = String(item).split(":");
+        return <li key={item} lang="en" dir="ltr">{names[id] ?? detailsById[id]?.name ?? readable(id)}{reason.length ? ` · ${readable(reason.join(":"))}` : ""}</li>;
+      })}</ul>
+    </details>}
+  </article>;
 }
 
-export default function OptimizerResults({
-  result,
-  names,
-  simulation,
-  budgetFils,
-}) {
+export default function OptimizerResults({ result, names, simulation, budgetFils, onEdit }) {
+  const { t, locale } = useLanguage();
+  const money = value => value == null ? t("Not confirmed") : localCurrency(value,locale);
   if (!result) return null;
-
-  return (
-    <section className="optimizer-results" aria-live="polite">
-      <h2> Your shopping results</h2>
-
-      {simulation && (
-        <p className="optimizer-warning">
-          Simulation results — not real offers, sales or measured community
-          impact.
-        </p>
-      )}
-
-      {result.status === "feasible" && result.searchComplete && (
-        <>
-          <div className="plan-grid">
-            <PlanCard
-              title="Plan A — Best price"
-              plan={result.leastCostPlan}
-              names={names}
-              simulation={simulation}
-              budgetFils={budgetFils}
-            />
-
-            <PlanCard
-              title="Plan B — Support local"
-              plan={result.localSupportPlan}
-              names={names}
-              simulation={simulation}
-              budgetFils={budgetFils}
-            />
-          </div>
-
-          {result.metrics && (
-            <div className="optimizer-metrics">
-              <h3>What difference could your choice make?</h3>
-
-              <dl className="product-facts">
-                <dt>Additional cost</dt>
-                <dd>{money(result.metrics.additionalCostFils)}</dd>
-
-                <dt> Increase in local purchasing share</dt>
-                <dd>
-                  {result.metrics.coverageImprovementPp.toFixed(1)}
-                  {" percentage points"}
-                </dd>
-
-                <dt>Potential spending with eligible local producers</dt>
-                <dd>{money(result.metrics.potentialLocalSpendingFils)}</dd>
-              </dl>
-
-              <p>
-                Potential spending is not actual revenue, profit or a completed
-                purchase.
-              </p>
-            </div>
-          )}
-        </>
-      )}
-
-      {result.status === "conditional" && (
-        <>
-          <div className="optimizer-warning">
-            <strong>Further verification required</strong>
-
-            <p>
-              We found a possible shopping combination. Please check the
-              purchasing conditions below before placing an order.
-            </p>
-          </div>
-
-          {result.conditionalPlans.map((plan) => (
-            <PlanCard
-              key={plan.key}
-              title="	Your suggested basket"
-              plan={plan}
-              names={names}
-              simulation={simulation}
-              budgetFils={budgetFils}
-              conditional
-            />
-          ))}
-        </>
-      )}
-
-      {result.status === "no_match" && (
-        <div className="optimizer-warning">
-          <h3>No matching basket found</h3>
-
-          <p>
-            No matching plan was established within the selected catalogue and
-            your requirements. This is not a market-wide conclusion.
-          </p>
-        </div>
-      )}
-
-      {result.status === "search_incomplete" && (
-        <div className="optimizer-warning">
-          <h3> Your basket needs fewer items</h3>
-
-          <p>
-            The search could not establish an optimal result. Try reducing your
-            requested quantities.
-          </p>
-        </div>
-      )}
-
-      {result.limitations.map((item) => (
-        <p className="plan-caption" key={item}>
-          {item}
-        </p>
-      ))}
-
-      <details className="optimizer-diagnostics">
-        <summary>How did we find your basket?</summary>
-
-        <div className="calculation-steps">
-          <div className="calculation-step">
-            <Icon name="search" size={24} />
-            <div>
-              <strong>1. Find suitable products</strong>
-              <p>We look for products that match your shopping requirements.</p>
-            </div>
-          </div>
-
-          <div className="calculation-step">
-            <Icon name="wallet" size={24} />
-            <div>
-              <strong>2. Compare costs</strong>
-              <p>
-                We compare combinations using recorded prices and any known
-                additional charges.
-              </p>
-            </div>
-          </div>
-
-          <div className="calculation-step">
-            <Icon name="heart" size={24} />
-            <div>
-              <strong>3. Consider local support</strong>
-              <p>
-                Where independent producer status is confirmed, we look for ways
-                to support local producers within your spending limits.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <p>Missing information is never treated as confirmed.</p>
-
-        <details className="technical-details">
-          <summary>Technical details for researchers</summary>
-
-          <p>Catalogue: {result.catalogueVersion}</p>
-
-          <p>Search completed: {result.searchComplete ? "Yes" : "No"}</p>
-
-          <p>Search nodes: {result.diagnostics.nodes}</p>
-
-          <p>Complete baskets examined: {result.diagnostics.leaves}</p>
-
-          <p>Branches pruned: {result.diagnostics.pruned}</p>
-
-          <h4>Excluded candidates</h4>
-
-          {result.excluded.length === 0 ? (
-            <p>No additional candidates excluded during this search.</p>
-          ) : (
-            <ul>
-              {result.excluded.map((item) => (
-                <li key={item.productId}>
-                  {names[item.productId] ?? item.productId}
-                  {": "}
-                  {item.reasons.map(readable).join(", ")}
-                </li>
-              ))}
-            </ul>
-          )}
-        </details>
+  return <>
+    {result.status === "feasible" && result.searchComplete && <div className="plan-grid">
+      <PlanCard title={t("Best price")} plan={result.leastCostPlan} names={names} simulation={simulation} budgetFils={budgetFils} />
+      <PlanCard title={t("Support local")} plan={result.localSupportPlan} names={names} simulation={simulation} budgetFils={budgetFils} />
+      {result.metrics && <article className="plan-card comparison-summary">
+        <h3>{t("What changes?")}</h3>
+        <dl className="facts"><dt>{t("Additional cost")}</dt><dd>{money(result.metrics.additionalCostFils)}</dd>
+          <dt>{t("Increase in local share")}</dt><dd>{t("{value} percentage points",{value:result.metrics.coverageImprovementPp.toFixed(1)})}</dd>
+          <dt>{simulation ? t("Potential local spending (fictional)") : t("Potential local spending")}</dt><dd>{money(result.metrics.potentialLocalSpendingFils)}</dd></dl>
+      </article>}
+    </div>}
+    {result.status === "conditional" && result.conditionalPlans.map(plan =>
+      <PlanCard key={plan.key} plan={plan} names={names} simulation={simulation} budgetFils={budgetFils} conditional />
+    )}
+    {result.status === "no_match" && <div className="warning">
+      <h3>{t("No basket matches these choices")}</h3>
+      <p>{t("Try fewer items, a different pack size or a different budget. This applies to our reviewed catalogue only.")}</p>
+      <button type="button" className="button secondary" onClick={onEdit}>{t("Change my choices")}</button>
+    </div>}
+    {result.status === "search_incomplete" && <div className="warning"><h3>{t("Try a smaller basket")}</h3><p>{t("The search did not finish, so we cannot confirm an optimal result.")}</p><button type="button" className="button secondary" onClick={onEdit}>{t("Edit my choices")}</button></div>}
+    <details className="technical-details">
+      <summary>{t("How we found your basket")}</summary>
+      <p>{t("We compare combinations of products using your quantities, pack-size choices and budget.")}</p>
+      <dl className="facts">
+        <dt>{t("Complete basket combinations checked")}</dt><dd>{result.diagnostics.leaves}</dd>
+        <dt>{t("Search paths ruled out early")}</dt><dd>{result.diagnostics.pruned}</dd>
+      </dl>
+      <p>{t("We skip search paths that cannot satisfy the budget or stock constraints.")}</p>
+      <p><strong>{t(result.searchComplete ? "The calculation completed for the selected catalogue and requirements." : "The calculation did not complete. An optimal result cannot be confirmed.")}</strong></p>
+      <p>{t(simulation ? "Simulation uses fictional prices, stock and producer information. It does not represent actual offers or measured impact." : "Real estimates use recorded product prices only. Ask sellers to confirm current prices, availability and the final amount.")}</p>
+      {locale === "ar" && result.limitations.length > 0 && <p>{t("Source information is in its original language.")}</p>}
+      {result.limitations.length > 0 && <ul lang="en" dir="ltr">{result.limitations.map(item => <li key={item}>{item}</li>)}</ul>}
+      <details>
+        <summary>{t("Technical details")}</summary>
+        <p>{t("Method: branch-and-bound search.")}</p>
+        <p>{t("Dataset: {version}",{version:result.catalogueVersion})}</p>
       </details>
-    </section>
-  );
+      {result.excluded.length > 0 && <details><summary>{t("Excluded candidates")}</summary><ul>{result.excluded.map(item => <li key={item.productId} lang="en" dir="ltr">{names[item.productId] ?? item.productId} · {item.reasons.map(readable).join(", ")}</li>)}</ul></details>}
+    </details>
+  </>;
 }
