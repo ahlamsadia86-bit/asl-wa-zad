@@ -1,5 +1,11 @@
 // User-facing translations only. Original seller records and evidence remain unchanged.
 const ar = {
+  "Not a confirmed price":"السعر غير مؤكد",
+  "Local producer not verified":"لم يتم التحقق من المنتج المحلي",
+  "Ask the seller for the final amount.":"اسأل البائع عن المبلغ النهائي.",
+  "Estimated item cost":"التكلفة التقديرية للمنتجات",
+  "Not the final amount you will pay":"هذا ليس المبلغ النهائي الذي ستدفعه",
+  "Ask each seller to confirm the actual price, availability and any additional charges before buying.":"اطلب من كل بائع تأكيد السعر الفعلي والتوفر وأي رسوم إضافية قبل الشراء.",
   "How we found your basket":"كيف وجدنا سلتك",
   "We compare combinations of products using your quantities, pack-size choices and budget.":"نقارن مجموعات المنتجات بناءً على الكميات وأحجام العبوات والميزانية التي اخترتها.",
   "Simulation uses fictional prices, stock and producer information. It does not represent actual offers or measured impact.":"تستخدم المحاكاة أسعاراً ومخزوناً ومعلومات منتجين افتراضية. ولا تمثل عروضاً فعلية أو أثراً مقاساً.",

@@ -30,9 +30,12 @@ function PlanCard({ title, plan, names, simulation, budgetFils, conditional }) {
       })}
     </ul>
     <div className="cost-summary">
-      <div className="budget-line"><strong>{conditional ? t("Recorded item subtotal") : t("Item subtotal")}</strong><strong className="sum-amount">{money(plan.subtotalFils)}</strong></div>
+      <div className="budget-line"><strong>{conditional && !simulation ? t("Estimated item cost") : conditional ? t("Recorded item subtotal") : t("Item subtotal")}</strong><strong className="sum-amount">{money(plan.subtotalFils)}</strong></div>
       {conditional ? <>
-        <p className="cost-warning">{t("Product-price estimate only. Current prices, availability and final payable amount are not confirmed.")}</p>
+        {!simulation ? <div className="evidence-notice">
+          <strong>{t("Not the final amount you will pay")}</strong>
+          <p>{t("Ask each seller to confirm the actual price, availability and any additional charges before buying.")}</p>
+        </div> : <p className="cost-warning">{t("Product-price estimate only. Current prices, availability and final payable amount are not confirmed.")}</p>}
         <p>{remaining >= 0 ? t("{amount} remaining in product budget",{amount:money(remaining)}) : t("{amount} above your product budget",{amount:money(-remaining)})}.</p>
       </> : <>
         <div className="budget-line"><strong>{simulation ? t("Product cost (fictional)") : t("Calculated total")}</strong><strong>{money(plan.totalFils)}</strong></div>

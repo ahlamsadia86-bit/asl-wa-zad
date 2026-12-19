@@ -1732,3 +1732,97 @@ html[dir="rtl"] .item-option .quantity-label {
 #root:focus-within .az-opening {
   display: none;
 }
+
+/* UX-016: textual status cues reinforce colour; no claim of verification. */
+.evidence-value {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.evidence-value--recorded {
+  color: #17465c;
+  background: #eaf3f8;
+  border-color: #c9dfe9;
+}
+.evidence-value--check {
+  color: #744315;
+  background: #fff4df;
+  border-color: #e9cf9e;
+}
+.evidence-notice {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #e9cf9e;
+  border-inline-start: 4px solid #a56b25;
+  border-radius: 8px;
+  background: #fff8eb;
+  color: #653c15;
+  overflow-wrap: anywhere;
+}
+.evidence-notice > strong {
+  display: block;
+  margin-block-end: 0.25rem;
+}
+.evidence-notice p {
+  color: inherit;
+  margin: 0;
+  line-height: 1.5;
+}
+.product-dialog .product-price-block {
+  margin-block: 0.5rem 0.7rem;
+}
+.product-dialog .customer-facts,
+.product-dialog .source-detail .facts {
+  align-items: start;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+.product-dialog .facts dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.product-dialog .verification-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block: 0.75rem;
+  font-size: 0.875rem;
+}
+.product-dialog .source-detail {
+  margin-block-start: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f7f8f6;
+}
+.product-dialog .source-detail summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: 0.5rem;
+  cursor: pointer;
+}
+.product-dialog .source-detail > ul {
+  color: var(--dark);
+  line-height: 1.55;
+}
+.cost-summary .evidence-notice {
+  margin-block: 0.35rem;
+}
+@media (max-width: 440px) {
+  .product-dialog .source-detail .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+  .product-dialog .source-detail .facts dd {
+    text-align: start;
+    margin-block-end: 0.65rem;
+  }
+  .product-dialog .customer-facts {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}

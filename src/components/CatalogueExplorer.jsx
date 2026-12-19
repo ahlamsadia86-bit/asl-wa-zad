@@ -25,6 +25,10 @@ function ProductPrice({ product, info }) {
   </div>;
 }
 
+function EvidenceValue({ tone = "recorded", children }) {
+  return <span className={`evidence-value evidence-value--${tone}`}>{children}</span>;
+}
+
 function ProductDetails({ product, active = true }) {
   const { t, locale } = useLanguage();
   const dialogRef = useRef(null);
@@ -51,19 +55,25 @@ function ProductDetails({ product, active = true }) {
         <button type="button" className="button secondary" autoFocus onClick={() => dialogRef.current?.close()}>{t("Close")}</button>
       </div>
       <p className="muted"><bdi lang="en">{product.sellerName}</bdi></p>
-      <p className="product-price">{info.priceKnown ? localCurrency(product.priceFils,locale) : t("Ask seller")}</p>
-      <p className="listing-note">{t("Check the current price and availability with the seller before buying.")}</p>
+      <ProductPrice product={product} info={info} />
+      <div className="evidence-notice">
+        <strong>{t("Not a confirmed price")}</strong>
+        <p>{t("Check the current price and availability with the seller before buying.")}</p>
+      </div>
       <dl className="facts customer-facts">
-        <dt>{t("Listing checked")}</dt><dd>{recordedDate(product.recheckDate,locale) ?? t("Not confirmed")}</dd>
-        <dt>{t("Pack size")}</dt><dd>{packSizeText(product, info, locale, t)}</dd>
-        <dt>{t("Availability")}</dt><dd>{t("Ask seller")}</dd>
+        <dt>{t("Listing checked")}</dt>
+        <dd><EvidenceValue tone={recordedDate(product.recheckDate,locale) ? "recorded" : "check"}>{recordedDate(product.recheckDate,locale) ?? t("Not confirmed")}</EvidenceValue></dd>
+        <dt>{t("Pack size")}</dt>
+        <dd><EvidenceValue tone={info.packKnown ? "recorded" : "check"}>{packSizeText(product, info, locale, t)}</EvidenceValue></dd>
+        <dt>{t("Availability")}</dt>
+        <dd><EvidenceValue tone="check">{t("Ask seller")}</EvidenceValue></dd>
       </dl>
-      <div className="origin-summary">
+      <div className="origin-summary evidence-notice">
         <h3>{t("Where is it from?")}</h3>
         <p>{t(info.originDetail)}</p>
       </div>
       {info.note && <p className="purchase-help">{t(info.note)}</p>}
-      <p className="muted">{t("The local producer has not been verified. Ask the seller for the final amount.")}</p>
+      <p className="verification-line"><EvidenceValue tone="check">{t("Local producer not verified")}</EvidenceValue> <span>{t("Ask the seller for the final amount.")}</span></p>
       <SellerLink product={product} />
       <details className="source-detail" ref={notesRef}>
         <summary>{t("Source and verification notes")}</summary>
@@ -71,11 +81,11 @@ function ProductDetails({ product, active = true }) {
         <dl className="facts">
           <dt>{t("Original listing")}</dt><dd lang="en" dir="auto">{product.name}</dd>
           <dt>{t("Record ID")}</dt><dd><bdi>{product.productId}</bdi></dd>
-          <dt>{t("Origin information")}</dt><dd>{t(evidence.strength)}</dd>
+          <dt>{t("Origin information")}</dt><dd><EvidenceValue tone={product.originClaim?.strength === "independent" ? "recorded" : "check"}>{t(evidence.strength)}</EvidenceValue></dd>
           <dt>{t("What the source describes")}</dt><dd>{t(evidence.scope)}</dd>
-          <dt>{t("Independent local producer status")}</dt><dd>{t(evidence.eligibility)}</dd>
-          <dt>{t("Available stock")}</dt><dd>{product.stockQuantity ?? t("Ask seller")}</dd>
-          {product.cartTested && <><dt>{t("Previous cart check")}</dt><dd>{t("Observed previously; current stock is unknown.")}</dd></>}
+          <dt>{t("Independent local producer status")}</dt><dd><EvidenceValue tone="check">{t(evidence.eligibility)}</EvidenceValue></dd>
+          <dt>{t("Available stock")}</dt><dd><EvidenceValue tone="check">{product.stockQuantity == null ? t("Ask seller") : t("Observed previously; current stock is unknown.")}</EvidenceValue></dd>
+          {product.cartTested && <><dt>{t("Previous cart check")}</dt><dd><EvidenceValue>{t("Observed previously; current stock is unknown.")}</EvidenceValue></dd></>}
         </dl>
         {product.originClaim?.text && <p lang="en" dir="ltr">{product.originClaim.text}</p>}
         {locale === "ar" && <p>{t("Source information is in its original language.")}</p>}
