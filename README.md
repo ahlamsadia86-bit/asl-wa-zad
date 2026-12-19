@@ -14,14 +14,14 @@ A provenance-aware local purchasing and basket optimization platform designed to
 
 ## Project Status
 
-**Updated: 15 December 2026**
+**Updated: 19 December 2026 (Final MVP candidate)**
 
 | Component | Status |
 |---|---|
 | Responsive React web application | Implemented |
 | Local Basket Optimizer | Implemented |
 | Evidence-aware product catalogue | Implemented |
-| Automated tests | 71/71 passing (GitHub CI #16) |
+| Automated tests | 117/117 passed in the local UX-015 regression run; production build passed in 290 ms. Latest CI verification pending. |
 | Continuous integration | Successful |
 | Production deployment | Available on Vercel; 10/10 developer-confirmed acceptance checks |
 | Participant testing | Four external participants; one successful focused follow-up reported |
